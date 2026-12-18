@@ -1,0 +1,5 @@
+/* Generado por Nginx al arrancar a partir de las variables de .env */
+window.ENTORNO_CONFIG = {
+  pgadminPort: '${PGADMIN_PORT}',
+  jupyterPort: '${JUPYTER_PORT}'
+};

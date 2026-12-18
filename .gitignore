@@ -14,7 +14,7 @@ npm-debug.log*
 *.log
 
 # Jupyter
-jupyter/notebooks/.ipynb_checkpoints/
+**/.ipynb_checkpoints/
 *.ipynb_checkpoints
 
 # Sistema operativo / editores

@@ -1,7 +1,7 @@
 # Despliegue y evidencias en Ubuntu
 
 Procedimiento verificado en **Ubuntu 22.04 / 24.04** para desplegar el entorno y recoger
-las capturas de evidencia. Complementa la guía general en [`GUIA.md`](GUIA.md).
+las capturas de evidencia. Complementa la guía general en [`GUIA.md`](../GUIA.md).
 
 ---
 
@@ -29,10 +29,19 @@ Cierra sesión y vuelve a entrar para que el cambio quede en todo el sistema.
 ## 2. Puesta en marcha
 
 ```bash
-cd entorno-contenedores
+git clone https://github.com/Dio-Brando-4/Proyecto-SO.git
+cd Proyecto-SO
 cp .env.example .env      # si aún no existe
 docker compose up -d --build
 docker compose ps
+```
+
+Si Jupyter Lab no permite guardar cambios en el notebook, ajusta los permisos del directorio
+compartido (el contenedor ejecuta los cuadernos como UID 1000) y reinicia el servicio:
+
+```bash
+chmod -R a+rwX entorno/jupyter/notebooks
+docker compose restart jupyter
 ```
 
 El primer arranque tarda varios minutos porque descarga las imágenes de PostgreSQL,
@@ -75,7 +84,7 @@ Con el `.env.example` por defecto:
 
 ## 4. Capturas de evidencia
 
-Guardar en `docs/capturas/` con estos nombres:
+Guardar en `docs/evidencias/ubuntu/` con estos nombres:
 
 | Archivo | Dónde | Qué debe mostrar |
 |---|---|---|
@@ -116,7 +125,7 @@ docker compose ps
 
 ### 4.5 PostgreSQL
 
-Desde pgAdmin, clic derecho en `monitoreo_so` → **Query Tool**:
+Desde pgAdmin, clic derecho en `monitoreo` → **Query Tool**:
 
 ```sql
 SELECT id, creado_en, cpu_pct, memoria_pct, disco_pct, carga_1m, host
@@ -172,7 +181,7 @@ sudo apt install -y flameshot
 flameshot gui
 ```
 
-En Firefox, `Ctrl + Shift + S` permite guardar la captura directamente en `docs/capturas/`.
+En Firefox, `Ctrl + Shift + S` permite guardar la captura directamente en `docs/evidencias/ubuntu/`.
 
 Recomendaciones: maximizar la ventana, usar fuente grande en la terminal, conservar el
 prompt y las rutas, y guardar en PNG para que el texto se lea nítido.
@@ -187,7 +196,8 @@ prompt y las rutas, y guardar en PNG para que el texto se lea nítido.
 | `port is already allocated` | Cambiar `WEB_PORT`, `PGADMIN_PORT` o `JUPYTER_PORT` en `.env` |
 | `Cannot connect to the Docker daemon` | `sudo systemctl start docker` |
 | `/api/db/status` responde 503 | PostgreSQL aún arranca: `docker compose logs db` |
-| pgAdmin no conecta | Alinear usuario/BD de `.env` con `pgadmin/servers.json` |
+| pgAdmin no conecta | Alinear usuario/BD de `.env` con `entorno/pgadmin/servers.json` |
+| Jupyter no puede guardar el notebook | `chmod -R a+rwX entorno/jupyter/notebooks` y `docker compose restart jupyter` |
 | `init.sql` no se ejecutó | El volumen ya existía: `docker compose down -v` y levantar de nuevo |
 
 ---

@@ -191,12 +191,15 @@ async function saveSnapshot(silent = false) {
 }
 
 function configureLinks() {
+  const config = window.ENTORNO_CONFIG || {};
   const host = location.hostname || 'localhost';
   const base = `${location.protocol}//${host}`;
+  const pgadminPort = config.pgadminPort || '5050';
+  const jupyterPort = config.jupyterPort || '8888';
   const pgadmin = byId('link-pgadmin');
   const jupyter = byId('link-jupyter');
-  if (pgadmin) pgadmin.href = `${base}:5050`;
-  if (jupyter) jupyter.href = `${base}:8888`;
+  if (pgadmin) pgadmin.href = `${base}:${pgadminPort}`;
+  if (jupyter) jupyter.href = `${base}:${jupyterPort}`;
 }
 
 function init() {

@@ -40,8 +40,8 @@ flowchart LR
 
 | Servicio | Imagen / construcción | Puerto host | Función |
 |---|---|---|---|
-| `web` | `nginx/Dockerfile` | `8080` | Sirve el dashboard y hace proxy inverso hacia la API |
-| `app` | `node/Dockerfile` | interno `3000` | API REST y muestreo de recursos |
+| `web` | `entorno/nginx/Dockerfile` | `8080` | Sirve el dashboard y hace proxy inverso hacia la API |
+| `app` | `entorno/node/Dockerfile` | interno `3000` | API REST y muestreo de recursos |
 | `db` | `postgres:16-alpine` | interno `5432` | Base de datos y persistencia |
 | `pgadmin` | `dpage/pgadmin4` | `5050` | Administración gráfica de PostgreSQL |
 | `jupyter` | `jupyter/Dockerfile` | `8888` | Notebooks de análisis |
@@ -49,36 +49,55 @@ flowchart LR
 ## Estructura del proyecto
 
 ```text
-entorno-contenedores/
+Proyecto-SO/
 ├── docker-compose.yml
 ├── .env.example
+├── .env.demo
 ├── .gitignore
-├── nginx/
-│   ├── Dockerfile
-│   ├── default.conf
-│   └── html/
-│       ├── index.html
-│       ├── styles.css
-│       └── app.js
-├── node/
-│   ├── Dockerfile
-│   ├── package.json
-│   └── src/server.js
-├── postgres/
-│   └── init.sql
-├── pgadmin/
-│   └── servers.json
-├── jupyter/
-│   ├── Dockerfile
-│   └── notebooks/monitoreo.ipynb
+├── README.md
 ├── scripts/
 │   ├── levantar.sh
 │   └── verificar.sh
+├── entorno/
+│   ├── nginx/
+│   │   ├── Dockerfile
+│   │   ├── default.conf
+│   │   ├── templates/config.js.template
+│   │   └── html/{index.html, styles.css, app.js}
+│   ├── node/
+│   │   ├── Dockerfile
+│   │   ├── package.json
+│   │   └── src/server.js
+│   ├── postgres/init.sql
+│   ├── entorno/pgadmin/servers.json
+│   └── jupyter/
+│       ├── Dockerfile
+│       └── notebooks/
+│           ├── monitoreo.ipynb
+│           └── monitoreo-ubuntu.ipynb
+├── miniproyecto/
+│   ├── stress/
+│   │   ├── Dockerfile
+│   │   ├── package.json
+│   │   └── src/
+│   └── notebooks/
+│       └── training_ai_model.ipynb
 └── docs/
-    ├── CONCEPTOS.md
     ├── GUIA.md
     ├── GUIA.pdf
-    └── capturas/
+    ├── entorno-base/
+    │   ├── README.md
+    │   ├── CONCEPTOS.md
+    │   └── DESPLIEGUE-UBUNTU.md
+    ├── miniproyecto/
+    │   └── MINIPROYECTO.md
+    ├── guias/
+    │   ├── GUIA-MINIPROYECTO.pdf
+    │   └── Mini-proyecto-SO.pdf
+    └── evidencias/
+        ├── README.md
+        ├── arch/
+        └── ubuntu/
 ```
 
 ## Requisitos previos
@@ -141,7 +160,7 @@ git --version
 
 ```bash
 git clone https://github.com/Dio-Brando-4/Proyecto-SO.git
-cd entorno-contenedores
+cd Proyecto-SO
 ./scripts/levantar.sh
 ```
 
@@ -152,7 +171,7 @@ El script crea el archivo `.env` automáticamente si no existe y levanta todos l
 ```bash
 # 1. Clonar el repositorio
 git clone https://github.com/Dio-Brando-4/Proyecto-SO.git
-cd entorno-contenedores
+cd Proyecto-SO
 
 # 2. Crear el archivo de configuración (solo si no existe)
 cp .env.example .env
@@ -247,61 +266,61 @@ Prueba realizada en este proyecto: antes y después de `docker compose down` + `
 
 ## Capturas de pantalla
 
-Evidencias del entorno en ejecución. Las capturas del despliegue en Arch Linux están en `docs/capturas/` y las del despliegue en Ubuntu en `docs/capturas/ubuntu/`.
+Evidencias del entorno en ejecución. Las capturas del despliegue en Arch Linux están en `../evidencias/arch/` y las del despliegue en Ubuntu en `../evidencias/ubuntu/`.
 
 ### Evidencias del despliegue en Arch Linux
 
 #### Dashboard de monitoreo
 
-![Dashboard con métricas de CPU, memoria y disco](docs/capturas/01-dashboard.png)
+![Dashboard con métricas de CPU, memoria y disco](../evidencias/arch/01-dashboard.png)
 
 #### Contenedores en ejecución
 
-![Salida de docker compose ps con los cinco servicios](docs/capturas/02-docker-ps.png)
+![Salida de docker compose ps con los cinco servicios](../evidencias/arch/02-docker-ps.png)
 
 #### pgAdmin conectado a PostgreSQL
 
-![pgAdmin con el servidor y la tabla metricas](docs/capturas/03-pgadmin.png)
+![pgAdmin con el servidor y la tabla metricas](../evidencias/arch/03-pgadmin.png)
 
 #### Notebook de análisis ejecutado
 
-![Notebook de Jupyter con la gráfica de métricas](docs/capturas/04-jupyter.png)
+![Notebook de Jupyter con la gráfica de métricas](../evidencias/arch/04-jupyter.png)
 
 #### Tabla `metricas` en PostgreSQL
 
-![Consulta SQL sobre la tabla metricas](docs/capturas/05-postgres.png)
+![Consulta SQL sobre la tabla metricas](../evidencias/arch/05-postgres.png)
 
 #### Verificación del entorno
 
-![Salida del script verificar.sh](docs/capturas/06-verificacion.png)
+![Salida del script verificar.sh](../evidencias/arch/06-verificacion.png)
 
 ### Evidencias del despliegue en Ubuntu
 
 #### Dashboard
 
-![Dashboard en Ubuntu con métricas en tiempo real](docs/capturas/ubuntu/01-dashboard.png)
+![Dashboard en Ubuntu con métricas en tiempo real](../evidencias/ubuntu/01-dashboard.png)
 
 #### Contenedores
 
-![Salida de docker compose ps en Ubuntu](docs/capturas/ubuntu/02-docker-ps.png)
+![Salida de docker compose ps en Ubuntu](../evidencias/ubuntu/02-docker-ps.png)
 
 #### pgAdmin
 
-![pgAdmin conectado a PostgreSQL en Ubuntu](docs/capturas/ubuntu/03-pgadmin.png)
+![pgAdmin conectado a PostgreSQL en Ubuntu](../evidencias/ubuntu/03-pgadmin.png)
 
 #### Jupyter
 
-![Notebook ejecutado en Ubuntu con la gráfica](docs/capturas/ubuntu/04-jupyter.png)
+![Notebook ejecutado en Ubuntu con la gráfica](../evidencias/ubuntu/04-jupyter.png)
 
 #### PostgreSQL
 
-![Consulta a la tabla metricas en Ubuntu](docs/capturas/ubuntu/05-postgres.png)
+![Consulta a la tabla metricas en Ubuntu](../evidencias/ubuntu/05-postgres.png)
 
 #### Verificación
 
-![Salida de verificar.sh en Ubuntu](docs/capturas/ubuntu/06-verificacion.png)
+![Salida de verificar.sh en Ubuntu](../evidencias/ubuntu/06-verificacion.png)
 
-Notebook ejecutado en Ubuntu: [`jupyter/notebooks/monitoreo-ubuntu.ipynb`](jupyter/notebooks/monitoreo-ubuntu.ipynb)
+Notebook ejecutado en Ubuntu: [`../../entorno/jupyter/notebooks/monitoreo-ubuntu.ipynb`](../../entorno/jupyter/notebooks/monitoreo-ubuntu.ipynb)
 
 ## Solución de problemas
 
@@ -309,7 +328,7 @@ Notebook ejecutado en Ubuntu: [`jupyter/notebooks/monitoreo-ubuntu.ipynb`](jupyt
 |---|---|---|
 | `permission denied` al usar Docker | Usuario sin grupo `docker` | `sudo usermod -aG docker $USER` y volver a iniciar sesión |
 | `port is already allocated` | Puerto ocupado | Cambia `WEB_PORT`, `PGADMIN_PORT` o `JUPYTER_PORT` en `.env` |
-| pgAdmin no conecta a `db` | Credenciales distintas a `servers.json` | Ajusta usuario/BD en `.env` y en `pgadmin/servers.json` |
+| pgAdmin no conecta a `db` | Credenciales distintas a `servers.json` | Ajusta usuario/BD en `.env` y en `entorno/pgadmin/servers.json` |
 | pgAdmin reinicia y dice `does not appear to be a valid email address` | El correo usa un dominio reservado como `.local` | Usa un correo como `diego.garzon@correounivalle.edu.co` en `.env` y recrea pgAdmin |
 | La API responde 503 en `/api/db/status` | PostgreSQL aún arrancando | Espera unos segundos y revisa `docker compose logs db` |
 | Jupyter pide token y no lo acepta | Token con caracteres especiales | Usa un token alfanumérico simple en `.env` |
@@ -341,11 +360,11 @@ Antes de publicar, verifica que `.env` **no** aparezca en `git status`.
 
 ## Documentación adicional
 
-La guía técnica paso a paso, con explicaciones y salidas esperadas, está en [`docs/GUIA.md`](docs/GUIA.md). También está disponible en PDF para entregar: [`docs/GUIA.pdf`](docs/GUIA.pdf).
+La guía técnica paso a paso, con explicaciones y salidas esperadas, está en [`../GUIA.md`](../GUIA.md). También está disponible en PDF para entregar: [`../GUIA.pdf`](../GUIA.pdf).
 
-Si vienes de procesos e hilos en Linux y Docker es nuevo para ti, empieza por [`docs/base/CONCEPTOS.md`](docs/base/CONCEPTOS.md): explica contenedores desde namespaces, cgroups, imágenes y volúmenes, e incluye un guion para presentar el proyecto.
+Si vienes de procesos e hilos en Linux y Docker es nuevo para ti, empieza por [`CONCEPTOS.md`](CONCEPTOS.md): explica contenedores desde namespaces, cgroups, imágenes y volúmenes, e incluye un guion para presentar el proyecto.
 
-El despliegue verificado en Ubuntu 22.04/24.04, las credenciales por defecto y la lista de capturas de evidencia están en [`docs/base/DESPLIEGUE-UBUNTU.md`](docs/base/DESPLIEGUE-UBUNTU.md).
+El despliegue verificado en Ubuntu 22.04/24.04, las credenciales por defecto y la lista de capturas de evidencia están en [`DESPLIEGUE-UBUNTU.md`](DESPLIEGUE-UBUNTU.md).
 
 ## Checklist de entrega
 
@@ -356,6 +375,6 @@ El despliegue verificado en Ubuntu 22.04/24.04, las credenciales por defecto y l
 - [ ] pgAdmin accesible y conectado a PostgreSQL.
 - [ ] Jupyter Lab accesible y notebook ejecutado.
 - [ ] Persistencia comprobada con `docker compose down` y `up`.
-- [ ] Capturas agregadas en `docs/capturas/`.
+- [ ] Capturas agregadas en `../evidencias/arch/`.
 - [ ] README con descripción, arquitectura, requisitos, instalación y comandos.
 - [ ] Guía técnica incluida.

@@ -11,7 +11,7 @@ services:
       POSTGRES_DB: ${POSTGRES_DB}
     volumes:
       - postgres_data:/var/lib/postgresql/data
-      - ./postgres/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+      - ./entorno/postgres/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
     networks:
       - entorno_net
     healthcheck:
@@ -23,7 +23,7 @@ services:
 
   app:
     build:
-      context: ./node
+      context: ./entorno/node
       dockerfile: Dockerfile
     container_name: entorno_app
     restart: unless-stopped
@@ -49,7 +49,7 @@ services:
 
   stress:
     build:
-      context: ./stress
+      context: ./miniproyecto/stress
       dockerfile: Dockerfile
     container_name: entorno_stress
     restart: unless-stopped
@@ -82,10 +82,14 @@ services:
 
   web:
     build:
-      context: ./nginx
+      context: ./entorno/nginx
       dockerfile: Dockerfile
     container_name: entorno_web
     restart: unless-stopped
+    environment:
+      PGADMIN_PORT: ${PGADMIN_PORT:-5050}
+      JUPYTER_PORT: ${JUPYTER_PORT:-8888}
+      NGINX_ENVSUBST_OUTPUT_DIR: /usr/share/nginx/html
     ports:
       - "${WEB_PORT:-8080}:80"
     depends_on:
@@ -110,7 +114,7 @@ services:
       PGADMIN_CONFIG_MASTER_PASSWORD_REQUIRED: "False"
     volumes:
       - pgadmin_data:/var/lib/pgadmin
-      - ./pgadmin/servers.json:/pgadmin4/servers.json:ro
+      - ./entorno/pgadmin/servers.json:/pgadmin4/servers.json:ro
     ports:
       - "${PGADMIN_PORT:-5050}:80"
     depends_on:
@@ -121,7 +125,7 @@ services:
 
   jupyter:
     build:
-      context: ./jupyter
+      context: ./entorno/jupyter
       dockerfile: Dockerfile
     container_name: entorno_jupyter
     restart: unless-stopped
@@ -134,7 +138,8 @@ services:
       PG_PASSWORD: ${POSTGRES_PASSWORD}
       PG_DATABASE: ${POSTGRES_DB}
     volumes:
-      - ./jupyter/notebooks:/home/jovyan/work
+      - ./entorno/jupyter/notebooks:/home/jovyan/work
+      - ./miniproyecto/notebooks:/home/jovyan/work/analisis
     ports:
       - "${JUPYTER_PORT:-8888}:8888"
     depends_on:

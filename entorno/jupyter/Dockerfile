@@ -1,4 +1,4 @@
-FROM quay.io/jupyter/scipy-notebook:latest
+FROM quay.io/jupyter/scipy-notebook:2026-11-30
 
 # psycopg2 para consultar PostgreSQL desde notebooks.
 # PyTorch CPU para ejecutar el notebook de entrenamiento (Actividad 2) sin GPU.

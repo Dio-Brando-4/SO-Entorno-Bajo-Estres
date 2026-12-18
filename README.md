@@ -80,20 +80,31 @@ docker compose ps
 | **Lock Contention** | Concurrencia / bloqueos de fila | `pg_locks`, `pg_stat_activity` |
 | **Estrés de IA** | CPU/RAM con PyTorch en Jupyter | `docker stats`, notebook |
 
-Guía completa de uso y cadena causal: [`docs/proceso/MINIPROYECTO.md`](docs/proceso/MINIPROYECTO.md)
+Guía completa de uso y cadena causal: [`docs/miniproyecto/MINIPROYECTO.md`](docs/miniproyecto/MINIPROYECTO.md)
+
+## Estructura del repositorio
+
+```text
+entorno/        servicios base: nginx, node, postgres, pgadmin y jupyter
+miniproyecto/   app de estrés (miniproyecto/stress/) y notebook de IA (notebooks/)
+scripts/        levantar.sh y verificar.sh
+docs/           guías, documentación base, consigna y evidencias
+```
+
+La estructura completa está en [`docs/GUIA.md`](docs/GUIA.md).
 
 ## Documentación
 
 | Documento | Contenido |
 |---|---|
-| [`docs/proceso/MINIPROYECTO.md`](docs/proceso/MINIPROYECTO.md) | Estrés, métricas y análisis del miniproyecto |
-| [`docs/guia/GUIA-MINIPROYECTO.pdf`](docs/guia/GUIA-MINIPROYECTO.pdf) | Guía del miniproyecto |
-| [`docs/guia/Mini-proyecto-SO.pdf`](docs/guia/Mini-proyecto-SO.pdf) | Enunciado / consigna |
-| [`docs/base/README.md`](docs/base/README.md) | Documentación original del entorno (API, persistencia, capturas) |
-| [`docs/base/CONCEPTOS.md`](docs/base/CONCEPTOS.md) | Docker explicado desde Linux: procesos, hilos y contenedores |
-| [`docs/base/DESPLIEGUE-UBUNTU.md`](docs/base/DESPLIEGUE-UBUNTU.md) | Despliegue y evidencias en Ubuntu |
+| [`docs/miniproyecto/MINIPROYECTO.md`](docs/miniproyecto/MINIPROYECTO.md) | Estrés, métricas y análisis del miniproyecto |
+| [`docs/guias/GUIA-MINIPROYECTO.pdf`](docs/guias/GUIA-MINIPROYECTO.pdf) | Guía del miniproyecto |
+| [`docs/guias/Mini-proyecto-SO.pdf`](docs/guias/Mini-proyecto-SO.pdf) | Enunciado / consigna |
+| [`docs/entorno-base/README.md`](docs/entorno-base/README.md) | Documentación original del entorno (API, persistencia, capturas) |
+| [`docs/entorno-base/CONCEPTOS.md`](docs/entorno-base/CONCEPTOS.md) | Docker explicado desde Linux: procesos, hilos y contenedores |
+| [`docs/entorno-base/DESPLIEGUE-UBUNTU.md`](docs/entorno-base/DESPLIEGUE-UBUNTU.md) | Despliegue y evidencias en Ubuntu |
 | [`docs/GUIA.md`](docs/GUIA.md) / [`docs/GUIA.pdf`](docs/GUIA.pdf) | Guía de despliegue paso a paso |
-| [`docs/capturas/README.md`](docs/capturas/README.md) | Evidencias en Arch y Ubuntu |
+| [`docs/evidencias/README.md`](docs/evidencias/README.md) | Evidencias en Arch y Ubuntu |
 
 ## Comandos útiles
 

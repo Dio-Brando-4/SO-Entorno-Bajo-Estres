@@ -94,10 +94,10 @@ SELECT count(*) FROM stress_events;
 SELECT * FROM stress_lock_demo;
 ```
 
-## Actividad 2 (Jupyter + IA) — pendiente del notebook del docente
+## Actividad 2 (Jupyter + IA)
 
-- El notebook `training_ai_model.ipynb` **no está incluido** en este paquete (no se inventa). Debe colocarse en: `jupyter/notebooks/`.
-- El `jupyter/Dockerfile` ya instala `torch` y `torchvision` (CPU) + `psycopg2-binary`.
+- El notebook `training_ai_model.ipynb` está incluido en `miniproyecto/notebooks/` y se monta en Jupyter dentro de `work/analisis/`.
+- El `entorno/jupyter/Dockerfile` ya instala `torch` y `torchvision` (CPU) + `psycopg2-binary`.
 - Recomendado para **16 GB RAM** (hacer prueba corta antes de la corrida final):
   - `IMG_RESIZE = 2000` (o `2500` solo si hay margen y sin otras apps pesadas)
   - `BATCH_SIZE = 1`
@@ -106,6 +106,6 @@ SELECT * FROM stress_lock_demo;
 
 ## Entregables / configuración
 
-- No incluir `.env` en entregables (solo `.env.example`).
+- No incluir `.env` en entregables (solo `.env.example` y `.env.demo`, con credenciales de prueba).
 - `STRESS_TARGET_URL` es opcional; por defecto el HTTP Flood usa el endpoint local del propio contenedor stress.
 - Para análisis del informe usar métricas del SO/herramientas (`htop`, `vmstat`, `iostat`, `docker stats`, `pg_stat_activity`), no solo el dashboard.
