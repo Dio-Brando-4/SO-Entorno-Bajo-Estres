@@ -107,9 +107,32 @@ docker compose down        # detener (conserva datos)
 docker compose down -v     # detener y borrar volúmenes ⚠️
 ```
 
+## 🎓 Para el profesor (verificación rápida)
+
+El repositorio incluye `.env.example` y `.env.demo` con **credenciales de demostración listas para usar**. Puedes levantar el entorno sin inventar valores:
+
+```bash
+git clone https://github.com/Dio-Brando-4/Proyecto-SO.git
+cd Proyecto-SO
+cp .env.example .env        # o: cp .env.demo .env
+docker compose up -d --build
+docker compose ps
+./scripts/verificar.sh      # comprueba servicios y API
+```
+
+**Credenciales de prueba (funcionales):**
+
+| Servicio | Dato | Valor |
+|---|---|---|
+| PostgreSQL | Usuario / contraseña / BD | `monitor` / `CambiaEstaClave_2026` / `monitoreo` |
+| pgAdmin | Correo / contraseña | `admin@entorno-monitoreo.com` / `CambiaEstaClave_2026` |
+| Jupyter | Token | `CambiaEsteToken_2026` |
+
+Con esos datos se puede entrar a pgAdmin, consultar la tabla `metricas` / `stress_*` y ejecutar los notebooks. Si quieres cambiarlos, edita `.env` **después** de clonar (ese archivo no se versiona).
+
 ## 🔒 Seguridad
 
-`.env` está ignorado por Git; usa `.env.example` como plantilla. Las contraseñas del ejemplo son **solo de demostración** y deben cambiarse en un despliegue real.
+`.env` (con credenciales reales) está ignorado por Git. Lo que sí se versiona es `.env.example` / `.env.demo`, con credenciales **públicas de demostración** para que cualquiera pueda reproducir y verificar el entorno. En un despliegue real, cambia esos valores.
 
 ---
 

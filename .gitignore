@@ -1,6 +1,11 @@
-# Variables de entorno con credenciales
+# Variables de entorno con credenciales reales (NO versionar)
 .env
 .env.local
+
+# Plantillas públicas con credenciales de demostración (SÍ versionar)
+# .env.example y .env.demo se rastrean explícitamente abajo
+!.env.example
+!.env.demo
 
 # Dependencias y artefactos
 node_modules/
