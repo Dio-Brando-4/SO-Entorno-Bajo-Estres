@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🧪 Proyecto-SO — Servidor de aplicaciones bajo estrés
+# Proyecto-SO — Servidor de aplicaciones bajo estrés
 
 [![Docker](https://img.shields.io/badge/Docker-Containers-2496ED?logo=docker&logoColor=white)](https://www.docker.com/)
 [![OS](https://img.shields.io/badge/SO-Linux-2E7D32?logo=linux&logoColor=white)](https://www.kernel.org/)
@@ -13,20 +13,20 @@
 
 ---
 
-## 📌 ¿De qué trata?
+## ¿De qué trata?
 
 Se construye un **entorno reproducible con Docker Compose** donde se despliega una aplicación web junto a PostgreSQL, pgAdmin y Jupyter Lab. Sobre ese entorno se ejecutan **cuatro mecanismos de estrés** para observar en tiempo real cómo responden CPU, memoria, disco, I/O y bloqueos del sistema operativo.
 
 > La idea central: **provocar estrés → observar con herramientas reales (`htop`, `vmstat`, `iostat`, `docker stats`, `pg_stat_activity`) → explicar la cadena causal.**
 
-## 👥 Integrantes
+## Integrantes
 
 | Integrante | Código |
 |---|---|
 | Johan Benitez Quiñonez | 202569163 |
 | Diego Garzón Marín | 202569159 |
 
-## ⚙️ Arquitectura
+## Arquitectura
 
 ```mermaid
 flowchart TB
@@ -53,7 +53,7 @@ flowchart TB
 | `pgadmin` | pgAdmin 4 | 5050 | Administración de PostgreSQL |
 | `jupyter` | SciPy + PyTorch CPU | 8888 | Notebooks de análisis y estrés de IA |
 
-## 🚀 Puesta en marcha
+## Puesta en marcha
 
 ```bash
 git clone https://github.com/Dio-Brando-4/Proyecto-SO.git
@@ -65,12 +65,12 @@ docker compose ps
 
 **URLs:**
 
-- 🧪 Panel de estrés → <http://localhost:3001>
-- 📊 Dashboard base → <http://localhost:8080>
-- 🗄️ pgAdmin → <http://localhost:5050>
-- 📓 Jupyter → <http://localhost:8888>
+- Panel de estrés → <http://localhost:3001>
+- Dashboard base → <http://localhost:8080>
+- pgAdmin → <http://localhost:5050>
+- Jupyter → <http://localhost:8888>
 
-## 🔥 Mecanismos de estrés
+## Mecanismos de estrés
 
 | Mecanismo | Recurso estresado | Cómo observarlo |
 |---|---|---|
@@ -82,7 +82,7 @@ docker compose ps
 
 Guía completa de uso y cadena causal: [`docs/proceso/MINIPROYECTO.md`](docs/proceso/MINIPROYECTO.md)
 
-## 📚 Documentación
+## Documentación
 
 | Documento | Contenido |
 |---|---|
@@ -95,7 +95,7 @@ Guía completa de uso y cadena causal: [`docs/proceso/MINIPROYECTO.md`](docs/pro
 | [`docs/GUIA.md`](docs/GUIA.md) / [`docs/GUIA.pdf`](docs/GUIA.pdf) | Guía de despliegue paso a paso |
 | [`docs/capturas/README.md`](docs/capturas/README.md) | Evidencias en Arch y Ubuntu |
 
-## 🧰 Comandos útiles
+## Comandos útiles
 
 ```bash
 ./scripts/levantar.sh      # levantar el entorno
@@ -104,10 +104,10 @@ Guía completa de uso y cadena causal: [`docs/proceso/MINIPROYECTO.md`](docs/pro
 docker stats               # CPU/RAM en vivo por contenedor
 docker compose logs -f stress
 docker compose down        # detener (conserva datos)
-docker compose down -v     # detener y borrar volúmenes ⚠️
+docker compose down -v     # detener y borrar volúmenes 
 ```
 
-## 🎓 Para el profesor (verificación rápida)
+## Para el profesor (verificación rápida)
 
 El repositorio incluye `.env.example` y `.env.demo` con **credenciales de demostración listas para usar**. Puedes levantar el entorno sin inventar valores:
 
@@ -130,7 +130,7 @@ docker compose ps
 
 Con esos datos se puede entrar a pgAdmin, consultar la tabla `metricas` / `stress_*` y ejecutar los notebooks. Si quieres cambiarlos, edita `.env` **después** de clonar (ese archivo no se versiona).
 
-## 🔒 Seguridad
+## Seguridad
 
 `.env` (con credenciales reales) está ignorado por Git. Lo que sí se versiona es `.env.example` / `.env.demo`, con credenciales **públicas de demostración** para que cualquiera pueda reproducir y verificar el entorno. En un despliegue real, cambia esos valores.
 
@@ -138,6 +138,6 @@ Con esos datos se puede entrar a pgAdmin, consultar la tabla `metricas` / `stres
 
 <div align="center">
 
-Hecho con ☕, Docker y mucha observación del kernel · **Sistemas Operativos 2026**
+Hecho con Docker y mucha observación del kernel · **Sistemas Operativos 2026**
 
 </div>
