@@ -172,7 +172,7 @@ Puedes usar este guion:
 
 1. **15 min:** leer esta guía y quedarse con la frase “contenedor = proceso aislado”.
 2. **30 min:** levantar el proyecto en el entorno Ubuntu del equipo y abrir el dashboard.
-3. **20 min:** ejecutar `docker compose ps`, `docker logs app`, `docker exec -it entorno_db psql -U monitor -d monitoreo`.
+3. **20 min:** ejecutar `docker compose ps`, `docker logs app`, `docker exec -it entorno_db psql -U monitor_so -d monitoreo_so`.
 4. **15 min:** guardar muestras, abrir pgAdmin y ejecutar el notebook.
 5. **10 min:** repasar el guion de 5 minutos y dividir quién presenta qué.
 

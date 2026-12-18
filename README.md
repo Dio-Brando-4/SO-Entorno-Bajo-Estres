@@ -124,9 +124,9 @@ docker compose ps
 
 | Servicio | Dato | Valor |
 |---|---|---|
-| PostgreSQL | Usuario / contraseña / BD | `monitor` / `CambiaEstaClave_2026` / `monitoreo` |
-| pgAdmin | Correo / contraseña | `admin@entorno-monitoreo.com` / `CambiaEstaClave_2026` |
-| Jupyter | Token | `CambiaEsteToken_2026` |
+| PostgreSQL | Usuario / contraseña / BD | `monitor_so` / `so-tulua-2026` / `monitoreo_so` |
+| pgAdmin | Correo / contraseña | `diego.garzon@correounivalle.edu.co` / `so-lab-2026` |
+| Jupyter | Token | `so-lab-jupyter-2026` |
 
 Con esos datos se puede entrar a pgAdmin, consultar la tabla `metricas` / `stress_*` y ejecutar los notebooks. Si quieres cambiarlos, edita `.env` **después** de clonar (ese archivo no se versiona).
 

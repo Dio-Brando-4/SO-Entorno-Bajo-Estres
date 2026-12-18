@@ -253,7 +253,7 @@ Al crear el volumen por primera vez, PostgreSQL ejecuta los scripts de `/docker-
 **Verificación:**
 
 ```bash
-docker compose exec db psql -U monitor -d monitoreo -c "\d metricas"
+docker compose exec db psql -U monitor_so -d monitoreo_so -c "\d metricas"
 ```
 
 ### 6.4 pgAdmin 4
@@ -431,9 +431,9 @@ docker compose exec web wget -qO- http://app:3000/api/health
 ### 9.3 PostgreSQL
 
 ```bash
-docker compose exec db psql -U monitor -d monitoreo -c "SELECT version();"
-docker compose exec db psql -U monitor -d monitoreo -c "\dt"
-docker compose exec db psql -U monitor -d monitoreo -c "SELECT COUNT(*) FROM metricas;"
+docker compose exec db psql -U monitor_so -d monitoreo_so -c "SELECT version();"
+docker compose exec db psql -U monitor_so -d monitoreo_so -c "\dt"
+docker compose exec db psql -U monitor_so -d monitoreo_so -c "SELECT COUNT(*) FROM metricas;"
 ```
 
 **Resultado esperado:** la versión de PostgreSQL, la tabla `metricas`, la vista `resumen_metricas` y un conteo que aumenta con el tiempo.
@@ -507,7 +507,7 @@ docker compose exec db sh
 # Equivalentes con Docker "puro" usando el nombre del contenedor
 docker logs -f entorno_app
 docker exec -it entorno_app sh
-docker exec -it entorno_db psql -U monitor -d monitoreo
+docker exec -it entorno_db psql -U monitor_so -d monitoreo_so
 
 # Redes y volúmenes
 docker network ls
@@ -543,7 +543,7 @@ La última debe imprimir una IP interna, lo que demuestra la resolución DNS de 
 for i in 1 2 3; do curl -s -X POST http://localhost:8080/api/metrics; echo; done
 
 # 2. Ver el conteo
-docker compose exec db psql -U monitor -d monitoreo -c "SELECT COUNT(*) FROM metricas;"
+docker compose exec db psql -U monitor_so -d monitoreo_so -c "SELECT COUNT(*) FROM metricas;"
 
 # 3. Eliminar contenedores conservando volúmenes
 docker compose down
@@ -552,7 +552,7 @@ docker compose down
 docker compose up -d
 
 # 5. Verificar que el conteo se mantiene
-docker compose exec db psql -U monitor -d monitoreo -c "SELECT COUNT(*) FROM metricas;"
+docker compose exec db psql -U monitor_so -d monitoreo_so -c "SELECT COUNT(*) FROM metricas;"
 ```
 
 **Qué demuestra:** que el volumen `entorno_postgres_data` conserva la información aunque los contenedores se destruyan.

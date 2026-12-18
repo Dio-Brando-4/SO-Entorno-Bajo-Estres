@@ -209,7 +209,7 @@ docker compose logs -f db
 
 # Entrar a un contenedor
 docker compose exec app sh
-docker compose exec db psql -U monitor -d monitoreo
+docker compose exec db psql -U monitor_so -d monitoreo_so
 
 # Listar redes y volúmenes
 docker network ls
@@ -310,7 +310,7 @@ Notebook ejecutado en Ubuntu: [`jupyter/notebooks/monitoreo-ubuntu.ipynb`](jupyt
 | `permission denied` al usar Docker | Usuario sin grupo `docker` | `sudo usermod -aG docker $USER` y volver a iniciar sesión |
 | `port is already allocated` | Puerto ocupado | Cambia `WEB_PORT`, `PGADMIN_PORT` o `JUPYTER_PORT` en `.env` |
 | pgAdmin no conecta a `db` | Credenciales distintas a `servers.json` | Ajusta usuario/BD en `.env` y en `pgadmin/servers.json` |
-| pgAdmin reinicia y dice `does not appear to be a valid email address` | El correo usa un dominio reservado como `.local` | Usa un correo como `admin@entorno-monitoreo.com` en `.env` y recrea pgAdmin |
+| pgAdmin reinicia y dice `does not appear to be a valid email address` | El correo usa un dominio reservado como `.local` | Usa un correo como `diego.garzon@correounivalle.edu.co` en `.env` y recrea pgAdmin |
 | La API responde 503 en `/api/db/status` | PostgreSQL aún arrancando | Espera unos segundos y revisa `docker compose logs db` |
 | Jupyter pide token y no lo acepta | Token con caracteres especiales | Usa un token alfanumérico simple en `.env` |
 | Los cambios del frontend no se ven | Imagen antigua en caché | `docker compose up -d --build web` |
