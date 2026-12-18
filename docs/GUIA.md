@@ -1,7 +1,7 @@
 # Guía técnica: entorno de desarrollo con contenedores
 
 **Universidad del Valle — Sede Tuluá**
-**Ingeniería de Sistemas — Sistemas Operativos 2026-1**
+**Ingeniería de Sistemas — Sistemas Operativos 2026-2**
 
 Esta guía explica, paso a paso, cómo construir el entorno con Docker Compose y por qué se toma cada decisión. Al finalizar deben estar funcionando cinco servicios: Nginx, Node.js, PostgreSQL, pgAdmin 4 y Jupyter Lab, más un dashboard de monitoreo de recursos.
 

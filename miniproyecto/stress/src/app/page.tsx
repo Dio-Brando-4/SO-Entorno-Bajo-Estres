@@ -62,7 +62,7 @@ export default function Page() {
   return (
     <>
       <header className="hero">
-        <p className="eyebrow">MiniProyecto · Sistemas Operativos 2026-1</p>
+        <p className="eyebrow">MiniProyecto · Sistemas Operativos 2026-2</p>
         <h1>Servidor de Aplicaciones Bajo Estrés</h1>
         <p className="lead">Panel de control para iniciar/detener mecanismos de carga sobre el servidor web y PostgreSQL. Usa esta vista junto con <code>htop</code>, <code>docker stats</code>, <code>vmstat</code> e <code>iostat</code> para observar el impacto real en el SO.</p>
       </header>
