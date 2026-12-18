@@ -1,0 +1,23 @@
+# Variables de entorno con credenciales
+.env
+.env.local
+
+# Dependencias y artefactos
+node_modules/
+.next/
+npm-debug.log*
+*.log
+
+# Jupyter
+jupyter/notebooks/.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# Sistema operativo / editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Archivos temporales
+*.tmp

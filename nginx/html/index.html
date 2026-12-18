@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Dashboard de monitoreo del entorno de contenedores - Universidad del Valle">
+  <title>Monitor del Entorno | Universidad del Valle</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="hero__top">
+      <div class="brand">
+        <span class="brand__mark">UV</span>
+        <div>
+          <p class="brand__uni">Universidad del Valle · Sede Tuluá</p>
+          <p class="brand__prog">Ingeniería de Sistemas</p>
+        </div>
+      </div>
+      <div class="status is-offline" id="global-status">
+        <span class="status__dot"></span>
+        <span id="global-status-text">Conectando…</span>
+      </div>
+    </div>
+
+    <div class="hero__body">
+      <p class="eyebrow">Sistemas Operativos · 2026-1</p>
+      <h1>Entorno de desarrollo con contenedores</h1>
+      <p class="lead">
+        Dashboard de monitoreo de recursos del sistema operativo desplegado con Docker Compose:
+        Nginx, Node.js, PostgreSQL, pgAdmin 4 y Jupyter Lab.
+      </p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="#dashboard">Ver monitoreo</a>
+        <a class="btn" id="link-pgadmin" href="#" target="_blank" rel="noopener">Abrir pgAdmin</a>
+        <a class="btn" id="link-jupyter" href="#" target="_blank" rel="noopener">Abrir Jupyter Lab</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="team" aria-labelledby="team-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Equipo de trabajo</p>
+          <h2 id="team-title">Integrantes del grupo</h2>
+        </div>
+        <p class="hint">Proyecto de Sistemas Operativos · 2026-1</p>
+      </div>
+
+      <div class="team__grid">
+        <article class="member">
+          <span class="member__avatar">1</span>
+          <div>
+            <h3>Johan Benitez Quiñonez</h3>
+            <p>Código 202569163</p>
+          </div>
+        </article>
+        <article class="member">
+          <span class="member__avatar">2</span>
+          <div>
+            <h3>Diego Garzón Marín</h3>
+            <p>Código 202569159</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="dashboard" class="dashboard" aria-labelledby="dash-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Tiempo real</p>
+          <h2 id="dash-title">Recursos del sistema</h2>
+        </div>
+        <p class="hint">Actualización automática cada 3 segundos · <span id="last-update">—</span></p>
+      </div>
+
+      <div class="cards">
+        <article class="card">
+          <div class="card__head">
+            <h3>CPU</h3>
+            <span class="badge" id="cpu-value">—</span>
+          </div>
+          <div class="bar"><span class="bar__fill" id="cpu-bar"></span></div>
+          <p class="card__detail" id="cpu-detail">Esperando datos…</p>
+        </article>
+
+        <article class="card">
+          <div class="card__head">
+            <h3>Memoria RAM</h3>
+            <span class="badge" id="mem-value">—</span>
+          </div>
+          <div class="bar"><span class="bar__fill" id="mem-bar"></span></div>
+          <p class="card__detail" id="mem-detail">Esperando datos…</p>
+        </article>
+
+        <article class="card">
+          <div class="card__head">
+            <h3>Disco</h3>
+            <span class="badge" id="disk-value">—</span>
+          </div>
+          <div class="bar"><span class="bar__fill" id="disk-bar"></span></div>
+          <p class="card__detail" id="disk-detail">Esperando datos…</p>
+        </article>
+
+        <article class="card">
+          <div class="card__head">
+            <h3>Carga promedio</h3>
+            <span class="badge" id="load-value">—</span>
+          </div>
+          <p class="card__detail" id="load-detail">Esperando datos…</p>
+        </article>
+
+        <article class="card">
+          <div class="card__head">
+            <h3>Tiempo encendido</h3>
+            <span class="badge" id="uptime-value">—</span>
+          </div>
+          <p class="card__detail" id="uptime-detail">Esperando datos…</p>
+        </article>
+
+        <article class="card">
+          <div class="card__head">
+            <h3>Contenedor</h3>
+            <span class="badge" id="container-value">—</span>
+          </div>
+          <p class="card__detail" id="container-detail">Esperando datos…</p>
+        </article>
+      </div>
+
+      <div class="panels">
+        <article class="panel">
+          <div class="panel__head">
+            <h3>Información del sistema</h3>
+          </div>
+          <dl class="info-list">
+            <div><dt>Hostname</dt><dd id="info-hostname">—</dd></div>
+            <div><dt>Plataforma</dt><dd id="info-platform">—</dd></div>
+            <div><dt>Arquitectura</dt><dd id="info-arch">—</dd></div>
+            <div><dt>Kernel</dt><dd id="info-release">—</dd></div>
+            <div><dt>Node.js</dt><dd id="info-node">—</dd></div>
+            <div><dt>Núcleos / modelo</dt><dd id="info-cpu">—</dd></div>
+          </dl>
+        </article>
+
+        <article class="panel">
+          <div class="panel__head">
+            <h3>Base de datos PostgreSQL</h3>
+            <span class="pill" id="db-status">Verificando…</span>
+          </div>
+          <dl class="info-list">
+            <div><dt>Versión</dt><dd id="db-version">—</dd></div>
+            <div><dt>Hora del servidor</dt><dd id="db-now">—</dd></div>
+          </dl>
+          <div class="panel__actions">
+            <button class="btn btn--primary" id="btn-snapshot" type="button">Guardar muestra ahora</button>
+            <span class="feedback" id="db-feedback" role="status"></span>
+          </div>
+        </article>
+      </div>
+
+      <article class="panel panel--table">
+        <div class="panel__head">
+          <h3>Últimas muestras guardadas</h3>
+          <span class="hint">Se inserta una muestra automática cada 30 segundos</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Fecha y hora</th>
+                <th>CPU</th>
+                <th>RAM</th>
+                <th>Disco</th>
+                <th>Carga 1 min</th>
+                <th>Host</th>
+              </tr>
+            </thead>
+            <tbody id="metrics-body">
+              <tr><td colspan="7" class="empty">Sin datos todavía.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <p>Universidad del Valle · Sede Tuluá · Ingeniería de Sistemas · Sistemas Operativos 2026-1</p>
+    <p>Proyecto académico: entorno de desarrollo con contenedores Docker.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

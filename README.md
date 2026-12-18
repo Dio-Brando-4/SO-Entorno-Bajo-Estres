@@ -1,0 +1,120 @@
+<div align="center">
+
+# 🧪 Proyecto-SO — Servidor de aplicaciones bajo estrés
+
+[![Docker](https://img.shields.io/badge/Docker-Containers-2496ED?logo=docker&logoColor=white)](https://www.docker.com/)
+[![OS](https://img.shields.io/badge/SO-Linux-2E7D32?logo=linux&logoColor=white)](https://www.kernel.org/)
+[![Stack](https://img.shields.io/badge/Stack-Next.js%20%7C%20Node%20%7C%20Postgres-111827)](https://nextjs.org/)
+[![Universidad](https://img.shields.io/badge/Universidad%20del%20Valle-Sistemas%20Operativos-005CA9)](#)
+
+**Miniproyecto de Sistemas Operativos** · Universidad del Valle, Sede Tuluá · 3er semestre
+
+</div>
+
+---
+
+## 📌 ¿De qué trata?
+
+Se construye un **entorno reproducible con Docker Compose** donde se despliega una aplicación web junto a PostgreSQL, pgAdmin y Jupyter Lab. Sobre ese entorno se ejecutan **cuatro mecanismos de estrés** para observar en tiempo real cómo responden CPU, memoria, disco, I/O y bloqueos del sistema operativo.
+
+> La idea central: **provocar estrés → observar con herramientas reales (`htop`, `vmstat`, `iostat`, `docker stats`, `pg_stat_activity`) → explicar la cadena causal.**
+
+## 👥 Integrantes
+
+| Integrante | Código |
+|---|---|
+| Johan Benitez Quiñonez | 202569163 |
+| Diego Garzón Marín | 202569159 |
+
+## ⚙️ Arquitectura
+
+```mermaid
+flowchart TB
+    U[Navegador] --> W[Nginx :8080<br/>dashboard base]
+    U --> S[Panel de estrés :3001<br/>Next.js]
+    W --> A[API Node/Express :3000]
+    S --> PG[(PostgreSQL :5432)]
+    A --> PG
+    A --> OS[Métricas del SO<br/>/proc, os, statfs]
+    S --> E[Motor de estrés<br/>HTTP · Query · Insert · Locks]
+    E --> OS
+    E --> PG
+    P[pgAdmin :5050] --> PG
+    J[Jupyter :8888] --> PG
+    PG --> V[(Volumen persistente)]
+```
+
+| Servicio | Tecnología | Puerto | Rol |
+|---|---|---:|---|
+| `web` | Nginx | 8080 | Dashboard de monitoreo + proxy inverso |
+| `app` | Node.js / Express | interno 3000 | API de métricas del SO |
+| `stress` | Next.js 14 + TS | 3001 | **Panel y API de estrés (miniproyecto)** |
+| `db` | PostgreSQL 16 | interno 5432 | Datos y tablas de estrés |
+| `pgadmin` | pgAdmin 4 | 5050 | Administración de PostgreSQL |
+| `jupyter` | SciPy + PyTorch CPU | 8888 | Notebooks de análisis y estrés de IA |
+
+## 🚀 Puesta en marcha
+
+```bash
+git clone https://github.com/Dio-Brando-4/Proyecto-SO.git
+cd Proyecto-SO
+cp .env.example .env
+docker compose up -d --build
+docker compose ps
+```
+
+**URLs:**
+
+- 🧪 Panel de estrés → <http://localhost:3001>
+- 📊 Dashboard base → <http://localhost:8080>
+- 🗄️ pgAdmin → <http://localhost:5050>
+- 📓 Jupyter → <http://localhost:8888>
+
+## 🔥 Mecanismos de estrés
+
+| Mecanismo | Recurso estresado | Cómo observarlo |
+|---|---|---|
+| **HTTP Flood** | Event loop / CPU de Node (`entorno_stress`) | `docker stats`, `htop` |
+| **Query Flood** | CPU de PostgreSQL (JOIN + agregaciones) | `pg_stat_activity`, `htop` |
+| **Insert Flood** | I/O de disco y WAL | `vmstat 2`, `iostat -xz 2` |
+| **Lock Contention** | Concurrencia / bloqueos de fila | `pg_locks`, `pg_stat_activity` |
+| **Estrés de IA** | CPU/RAM con PyTorch en Jupyter | `docker stats`, notebook |
+
+Guía completa de uso y cadena causal: [`docs/proceso/MINIPROYECTO.md`](docs/proceso/MINIPROYECTO.md)
+
+## 📚 Documentación
+
+| Documento | Contenido |
+|---|---|
+| [`docs/proceso/MINIPROYECTO.md`](docs/proceso/MINIPROYECTO.md) | Estrés, métricas y análisis del miniproyecto |
+| [`docs/guia/GUIA-MINIPROYECTO.pdf`](docs/guia/GUIA-MINIPROYECTO.pdf) | Guía del miniproyecto |
+| [`docs/guia/Mini-proyecto-SO.pdf`](docs/guia/Mini-proyecto-SO.pdf) | Enunciado / consigna |
+| [`docs/base/README.md`](docs/base/README.md) | Documentación original del entorno (API, persistencia, capturas) |
+| [`docs/base/CONCEPTOS.md`](docs/base/CONCEPTOS.md) | Docker explicado desde Linux: procesos, hilos y contenedores |
+| [`docs/base/DESPLIEGUE-UBUNTU.md`](docs/base/DESPLIEGUE-UBUNTU.md) | Despliegue y evidencias en Ubuntu |
+| [`docs/GUIA.md`](docs/GUIA.md) / [`docs/GUIA.pdf`](docs/GUIA.pdf) | Guía de despliegue paso a paso |
+| [`docs/capturas/README.md`](docs/capturas/README.md) | Evidencias en Arch y Ubuntu |
+
+## 🧰 Comandos útiles
+
+```bash
+./scripts/levantar.sh      # levantar el entorno
+./scripts/verificar.sh     # verificar servicios y API
+
+docker stats               # CPU/RAM en vivo por contenedor
+docker compose logs -f stress
+docker compose down        # detener (conserva datos)
+docker compose down -v     # detener y borrar volúmenes ⚠️
+```
+
+## 🔒 Seguridad
+
+`.env` está ignorado por Git; usa `.env.example` como plantilla. Las contraseñas del ejemplo son **solo de demostración** y deben cambiarse en un despliegue real.
+
+---
+
+<div align="center">
+
+Hecho con ☕, Docker y mucha observación del kernel · **Sistemas Operativos 2026**
+
+</div>
