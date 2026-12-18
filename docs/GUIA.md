@@ -134,7 +134,7 @@ Deben responder con una versión de Docker y de Compose v2.
 ## 4. Estructura del proyecto
 
 ```text
-Proyecto-SO/
+SO-Entorno-Bajo-Estres/
 ├── docker-compose.yml
 ├── .env.example
 ├── .env.demo
@@ -616,10 +616,10 @@ docker compose exec db psql -U monitor_so -d monitoreo_so -c "SELECT COUNT(*) FR
 
    ```bash
    # HTTPS
-   git remote add origin https://github.com/Dio-Brando-4/Proyecto-SO.git
+   git remote add origin https://github.com/Dio-Brando-4/SO-Entorno-Bajo-Estres.git
 
    # SSH (alternativa)
-   git remote add origin git@github.com:Dio-Brando-4/Proyecto-SO.git
+   git remote add origin git@github.com:Dio-Brando-4/SO-Entorno-Bajo-Estres.git
    ssh -T git@github.com
    git remote -v
    ```

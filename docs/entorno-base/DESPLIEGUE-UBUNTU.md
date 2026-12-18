@@ -29,8 +29,8 @@ Cierra sesión y vuelve a entrar para que el cambio quede en todo el sistema.
 ## 2. Puesta en marcha
 
 ```bash
-git clone https://github.com/Dio-Brando-4/Proyecto-SO.git
-cd Proyecto-SO
+git clone https://github.com/Dio-Brando-4/SO-Entorno-Bajo-Estres.git
+cd SO-Entorno-Bajo-Estres
 cp .env.example .env      # si aún no existe
 docker compose up -d --build
 docker compose ps

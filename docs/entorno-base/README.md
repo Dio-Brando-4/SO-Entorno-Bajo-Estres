@@ -3,7 +3,7 @@
 Proyecto académico de **Sistemas Operativos** — Universidad del Valle, Sede Tuluá.
 Se despliega un entorno completo con Docker Compose que incluye servidor web, API Node.js, PostgreSQL, pgAdmin 4 y Jupyter Lab, además de un **dashboard web para monitorear recursos del sistema operativo**.
 
-**Repositorio:** <https://github.com/Dio-Brando-4/Proyecto-SO>
+**Repositorio:** <https://github.com/Dio-Brando-4/SO-Entorno-Bajo-Estres>
 
 ## Integrantes
 
@@ -49,7 +49,7 @@ flowchart LR
 ## Estructura del proyecto
 
 ```text
-Proyecto-SO/
+SO-Entorno-Bajo-Estres/
 ├── docker-compose.yml
 ├── .env.example
 ├── .env.demo
@@ -159,8 +159,8 @@ git --version
 ### Opción rápida (recomendada)
 
 ```bash
-git clone https://github.com/Dio-Brando-4/Proyecto-SO.git
-cd Proyecto-SO
+git clone https://github.com/Dio-Brando-4/SO-Entorno-Bajo-Estres.git
+cd SO-Entorno-Bajo-Estres
 ./scripts/levantar.sh
 ```
 
@@ -170,8 +170,8 @@ El script crea el archivo `.env` automáticamente si no existe y levanta todos l
 
 ```bash
 # 1. Clonar el repositorio
-git clone https://github.com/Dio-Brando-4/Proyecto-SO.git
-cd Proyecto-SO
+git clone https://github.com/Dio-Brando-4/SO-Entorno-Bajo-Estres.git
+cd SO-Entorno-Bajo-Estres
 
 # 2. Crear el archivo de configuración (solo si no existe)
 cp .env.example .env
@@ -352,7 +352,7 @@ git init
 git add .
 git commit -m "Entorno de contenedores con dashboard de monitoreo"
 git branch -M main
-git remote add origin https://github.com/Dio-Brando-4/Proyecto-SO.git
+git remote add origin https://github.com/Dio-Brando-4/SO-Entorno-Bajo-Estres.git
 git push -u origin main
 ```
 

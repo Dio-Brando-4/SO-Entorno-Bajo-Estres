@@ -1,6 +1,6 @@
 <div align="center">
 
-# Proyecto-SO — Servidor de aplicaciones bajo estrés
+# SO-Entorno-Bajo-Estres — Servidor de aplicaciones bajo estrés
 
 [![Docker](https://img.shields.io/badge/Docker-Containers-2496ED?logo=docker&logoColor=white)](https://www.docker.com/)
 [![OS](https://img.shields.io/badge/SO-Linux-2E7D32?logo=linux&logoColor=white)](https://www.kernel.org/)
@@ -56,8 +56,8 @@ flowchart TB
 ## Puesta en marcha
 
 ```bash
-git clone https://github.com/Dio-Brando-4/Proyecto-SO.git
-cd Proyecto-SO
+git clone https://github.com/Dio-Brando-4/SO-Entorno-Bajo-Estres.git
+cd SO-Entorno-Bajo-Estres
 cp .env.example .env
 docker compose up -d --build
 docker compose ps
@@ -123,8 +123,8 @@ docker compose down -v     # detener y borrar volúmenes
 El repositorio incluye `.env.example` y `.env.demo` con **credenciales de demostración listas para usar**. Puedes levantar el entorno sin inventar valores:
 
 ```bash
-git clone https://github.com/Dio-Brando-4/Proyecto-SO.git
-cd Proyecto-SO
+git clone https://github.com/Dio-Brando-4/SO-Entorno-Bajo-Estres.git
+cd SO-Entorno-Bajo-Estres
 cp .env.example .env        # o: cp .env.demo .env
 docker compose up -d --build
 docker compose ps
