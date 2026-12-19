@@ -1,0 +1,19 @@
+# Estado de entrega
+
+## Ya quedó en el repo
+
+- [x] Servicio `stress` con los cuatro mecanismos.
+- [x] Notebook de entrenamiento ajustado para un equipo de 16 GB.
+- [x] Guía de uso y cadena causal del miniproyecto.
+- [x] Guía para capturar evidencia individual por mecanismo.
+- [x] Script `scripts/capturar_mecanismos.sh`.
+- [x] Evidencias del experimento combinado ya incluidas en `docs/evidencias/miniproyecto/actividad2/`.
+
+## Pendiente
+
+- [ ] Ejecutar `./scripts/capturar_mecanismos.sh` en el equipo con 16 GB.
+- [ ] Copiar la carpeta generada `docs/evidencias/miniproyecto/actividad2/mecanismos/` al repo principal.
+- [ ] Revisar si se agrega la sección de evidencia individual al informe y reexportar el PDF.
+- [ ] Revisar los videos antes de la entrega final.
+
+En el equipo con menos RAM no ejecutar el notebook de entrenamiento ni las cuatro corridas seguidas. Alcanza con levantar `web`, `app`, `stress` y `db` para revisar el panel y la documentación.

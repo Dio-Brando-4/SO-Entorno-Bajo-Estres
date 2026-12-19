@@ -2,6 +2,8 @@
 
 El informe ya cubre los escenarios combinados, pero la rúbrica valora que se identifique el proceso causante y la métrica afectada **para cada mecanismo**. Esta guía permite capturar esa evidencia en 4 corridas cortas, sin repetir todo el experimento.
 
+> Ejecutar esta guía en el equipo con 16 GB. En un equipo con menos RAM, no correr las cuatro corridas seguidas: puede bloquear Docker o dejar capturas incompletas.
+
 ## Antes de empezar
 
 ```bash
