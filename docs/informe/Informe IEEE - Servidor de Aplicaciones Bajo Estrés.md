@@ -143,18 +143,27 @@ Las nueve sesiones en espera ejecutaban SELECT contador FROM stress\_lock\_demo 
 
 ### G. Evidencia individual por mecanismo
 
-Además de los escenarios combinados, se dejó preparado un procedimiento de captura corto e individual para asociar cada carga con un proceso y una métrica concreta. Los parámetros y los comandos están en la guía `docs/miniproyecto/EVIDENCIA_MECANISMOS.md` del repositorio; la ejecución se hace en el equipo con 16 GB con `./scripts/capturar_mecanismos.sh`.
+Además de los escenarios combinados, se ejecutó en el equipo con 16 GB una corrida corta e individual para cada mecanismo con `./scripts/capturar_mecanismos.sh`. Cada corrida duró 120 s y registró `htop`, `docker stats`, `vmstat`, `iostat`, el estado del panel y salidas de `pg_stat_activity` / `pg_locks`. Los archivos quedaron en `docs/evidencias/miniproyecto/actividad2/mecanismos/`; la Tabla V resume la relación causante y la Tabla VI presenta los resultados observados.
 
-**Tabla V. Relación entre mecanismo, proceso y métrica a observar**
+**Tabla V. Relación entre mecanismo, proceso y métrica**
 
-| Mecanismo | Proceso causante | Métrica principal | Evidencia a capturar |
+| Mecanismo | Proceso causante | Métrica principal | Evidencia |
 | --- | --- | --- | --- |
-| HTTP Flood | `node/next-server` en `entorno_stress` | CPU del contenedor y latencia HTTP | `htop`, `docker stats`, panel |
-| Query Flood | `postgres` en `entorno_db` | CPU y sesiones `active` | `htop`, `pg_stat_activity` |
-| Insert Flood | `postgres` WAL writer/checkpointer | `bo`, `w/s`, `wkB/s`, filas insertadas | `vmstat`, `iostat`, `count(*)` |
-| Lock Contention | Transacciones `postgres` | `Lock` waits y `granted = false` | `pg_stat_activity`, `pg_locks` |
+| HTTP Flood | `node/next-server` en `entorno_stress` | CPU del contenedor y latencia HTTP | Fig. 21, `docker stats`, panel |
+| Query Flood | `postgres` en `entorno_db` | CPU y sesiones `active` | Fig. 22, `pg_query_muestras.txt` |
+| Insert Flood | `postgres` WAL writer/checkpointer | `bo`, `w/s`, `wkB/s`, filas insertadas | Fig. 23, `vmstat`, `iostat`, `count(*)` |
+| Lock Contention | Transacciones `postgres` | `Lock` waits y `granted = false` | Fig. 24, `pg_locks_muestras.txt` |
 
-Las capturas de esta sección se guardan en `docs/evidencias/miniproyecto/actividad2/mecanismos/`. Su incorporación al informe permite completar la cadena causal de los cuatro mecanismos sin depender solo de los escenarios combinados.
+**Tabla VI. Resultados de las corridas individuales**
+
+| Mecanismo | Resultado principal |
+| --- | --- |
+| HTTP Flood | `entorno_stress` alcanzó 100.1 % de CPU (promedio 75.0 %). Se completaron 15 842 peticiones sin errores (Fig. 21). |
+| Query Flood | `entorno_db` alcanzó 86.5 % de CPU (promedio 57.4 %) y ejecutó 16 179 consultas sin errores. Las muestras de `pg_stat_activity` solo capturaron 0–1 sesiones `active` porque cada consulta dura pocos milisegundos (Fig. 22). |
+| Insert Flood | `stress_events` pasó de 1 517 000 a 1 907 500 filas. El pico fue 308 escrituras/s, 36 904 kB/s y `w_await` de 9.3 ms, con `%util` de 3.4 % y `bo` máximo de 36 908 (Fig. 23). El NVMe absorbió la carga, por lo que el cuello no fue el disco. |
+| Lock Contention | Las 12 muestras registraron 7 sesiones `active` con `wait_event_type = Lock` y 7 entradas con `granted = false` sobre `stress_lock_demo`; la CPU de `entorno_db` no superó 31 %. El cuello fue la sincronización, no el cálculo (Fig. 24). |
+
+El script terminó con `stop_all` correcto y `status_final.json` marcando los cuatro mecanismos como detenidos, con 0 errores en todas las corridas.
 
 ## V. Análisis
 
@@ -238,5 +247,9 @@ Cada escenario se ejecutó una sola vez, sin repeticiones. La línea base y la r
 | 18 | io\_locks\_monitoreo.png | S6: htop, docker stats, vmstat e iostat bajo carga |
 | 19 | io\_locks\_pg\_stat\_activity\_terminal.png | S6: salida del muestreo de pg\_stat\_activity y pg\_locks |
 | 20 | io\_locks\_conteo\_final.png | S6: conteo final de stress\_events (1 517 000 filas) |
+| 21 | mecanismos/captura\_http\_flood.png | HTTP Flood solo: htop, panel y docker stats |
+| 22 | mecanismos/captura\_query\_flood.png | Query Flood solo: PostgreSQL activo y panel |
+| 23 | mecanismos/captura\_insert\_flood.png | Insert Flood solo: escritura y docker stats |
+| 24 | mecanismos/captura\_lock\_contention.png | Lock Contention solo: sesiones en espera y panel |
 
-Las capturas de la Sección G se incorporarán desde `docs/evidencias/miniproyecto/actividad2/mecanismos/` cuando se completen las cuatro corridas individuales.
+Las capturas de la Sección G están en `docs/evidencias/miniproyecto/actividad2/mecanismos/`, junto con `vmstat`, `iostat`, `docker stats`, `status` y salidas de PostgreSQL de cada corrida.
