@@ -101,6 +101,8 @@ La estructura completa está en [`docs/GUIA.md`](docs/GUIA.md).
 |---|---|
 | [`docs/miniproyecto/MINIPROYECTO.md`](docs/miniproyecto/MINIPROYECTO.md) | Estrés, métricas y análisis del miniproyecto |
 | [`docs/miniproyecto/ESTADO_ENTREGA.md`](docs/miniproyecto/ESTADO_ENTREGA.md) | Lo que ya quedó y lo que falta para entregar |
+| [`docs/informe/Informe IEEE - Servidor de Aplicaciones Bajo Estrés.pdf`](<docs/informe/Informe IEEE - Servidor de Aplicaciones Bajo Estrés.pdf>) | Informe IEEE actualizado |
+| [`docs/informe/Informe IEEE - Servidor de Aplicaciones Bajo Estrés.md`](<docs/informe/Informe IEEE - Servidor de Aplicaciones Bajo Estrés.md>) | Fuente del informe |
 | [`docs/guias/GUIA-MINIPROYECTO.pdf`](docs/guias/GUIA-MINIPROYECTO.pdf) | Guía del miniproyecto |
 | [`docs/guias/Mini-proyecto-SO.pdf`](docs/guias/Mini-proyecto-SO.pdf) | Enunciado / consigna |
 | [`docs/entorno-base/README.md`](docs/entorno-base/README.md) | Documentación original del entorno (API, persistencia, capturas) |

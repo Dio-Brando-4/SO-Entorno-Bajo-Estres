@@ -13,7 +13,8 @@
 
 - [ ] Ejecutar `./scripts/capturar_mecanismos.sh` en el equipo con 16 GB.
 - [ ] Copiar la carpeta generada `docs/evidencias/miniproyecto/actividad2/mecanismos/` al repo principal.
-- [ ] Revisar si se agrega la sección de evidencia individual al informe y reexportar el PDF.
+- [x] Agregar la sección de evidencia individual al informe y reexportar el PDF.
+- [ ] Revisar el informe cuando lleguen las capturas de `mecanismos/`.
 - [ ] Revisar los videos antes de la entrega final.
 
 En el equipo con menos RAM no ejecutar el notebook de entrenamiento ni las cuatro corridas seguidas. Alcanza con levantar `web`, `app`, `stress` y `db` para revisar el panel y la documentación.
