@@ -82,6 +82,8 @@ docker compose ps
 
 Guía completa de uso y cadena causal: [`docs/miniproyecto/MINIPROYECTO.md`](docs/miniproyecto/MINIPROYECTO.md)
 
+Para capturar evidencia individual por mecanismo: [`docs/miniproyecto/EVIDENCIA_MECANISMOS.md`](docs/miniproyecto/EVIDENCIA_MECANISMOS.md)
+
 ## Estructura del repositorio
 
 ```text

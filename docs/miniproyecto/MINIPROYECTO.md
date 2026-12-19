@@ -104,6 +104,10 @@ SELECT * FROM stress_lock_demo;
   - `num_workers = 0` (o `1` máximo)
   - Cerrar apps y observar con `docker stats`/`htop` durante el entrenamiento.
 
+## Evidencia por mecanismo
+
+Además de los escenarios combinados, se recomienda capturar una corrida corta e individual para HTTP Flood, Query Flood, Insert Flood y Lock Contention. El procedimiento, parámetros y resultados esperados están en [`EVIDENCIA_MECANISMOS.md`](EVIDENCIA_MECANISMOS.md). El script opcional `scripts/capturar_mecanismos.sh` automatiza la generación de `vmstat`, `iostat`, `docker stats` y salidas de PostgreSQL.
+
 ## Entregables / configuración
 
 - No incluir `.env` en entregables (solo `.env.example` y `.env.demo`, con credenciales de prueba).
