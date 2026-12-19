@@ -1,0 +1,37 @@
+-- locks: resumen de actividad
+        state        | wait_event_type | count 
+---------------------+-----------------+-------
+ active              | Lock            |     7
+                     | Activity        |     5
+ idle                | Client          |     2
+ active              |                 |     1
+ idle in transaction | Client          |     1
+(5 rows)
+
+-- locks: bloqueos no concedidos
+ pid  |     relation     |        mode         | granted 
+------+------------------+---------------------+---------
+ 2479 | stress_lock_demo | AccessExclusiveLock | f
+ 2484 | stress_lock_demo | AccessExclusiveLock | f
+ 2487 | stress_lock_demo | AccessExclusiveLock | f
+ 2485 | stress_lock_demo | AccessExclusiveLock | f
+ 2481 | stress_lock_demo | AccessExclusiveLock | f
+ 2482 | stress_lock_demo | AccessExclusiveLock | f
+ 2488 |                  | ShareLock           | f
+(7 rows)
+
+-- locks: consultas activas largas
+ pid  |    duration     |        state        | wait_event_type |                                             query                                              
+------+-----------------+---------------------+-----------------+------------------------------------------------------------------------------------------------
+ 2487 | 00:00:13.715747 | active              | Lock            | SELECT contador FROM stress_lock_demo WHERE id = 1 FOR UPDATE
+ 2481 | 00:00:09.201465 | active              | Lock            | SELECT contador FROM stress_lock_demo WHERE id = 1 FOR UPDATE
+ 2482 | 00:00:07.696701 | active              | Lock            | SELECT contador FROM stress_lock_demo WHERE id = 1 FOR UPDATE
+ 2485 | 00:00:04.68924  | active              | Lock            | SELECT contador FROM stress_lock_demo WHERE id = 1 FOR UPDATE
+ 2484 | 00:00:03.185608 | active              | Lock            | SELECT contador FROM stress_lock_demo WHERE id = 1 FOR UPDATE
+ 2479 | 00:00:01.681809 | active              | Lock            | SELECT contador FROM stress_lock_demo WHERE id = 1 FOR UPDATE
+ 2488 | 00:00:00.177966 | idle in transaction | Client          | UPDATE stress_lock_demo SET contador = contador + 1, actualizado_en = NOW() WHERE id = 1
+ 2480 | 00:00:00.177882 | active              | Lock            | SELECT contador FROM stress_lock_demo WHERE id = 1 FOR UPDATE
+ 2845 | 00:00:00        | active              |                 | SELECT pid, now() - query_start AS duration, state, wait_event_type, left(query, 100) AS query+
+      |                 |                     |                 | FROM 
+(9 rows)
+

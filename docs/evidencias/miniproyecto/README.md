@@ -35,16 +35,11 @@ iostat_insert_flood.txt
 vmstat_insert_flood.txt
 ```
 
-## Evidencia pendiente recomendada
+## Evidencia individual por mecanismo
 
-El informe ya demuestra el escenario combinado y el escenario de BD sin notebook, pero no deja una captura independiente para cada mecanismo. Antes de entregar, captura como mínimo:
+La carpeta [`actividad2/mecanismos/`](actividad2/mecanismos/) contiene las cuatro corridas individuales (HTTP Flood, Query Flood, Insert Flood y Lock Contention): capturas `captura_*.png` con `htop` + panel en vivo, y salidas `vmstat`, `iostat`, `docker stats`, `status` y PostgreSQL (`pg_stat_activity`, `pg_locks`). El resumen de resultados y archivos está en [`actividad2/mecanismos/README.md`](actividad2/mecanismos/README.md).
 
-1. **HTTP Flood solo**: `htop`/`docker stats` con `entorno_stress`/`node` arriba.
-2. **Query Flood solo**: `pg_stat_activity` con consultas `active` y CPU de `entorno_db`.
-3. **Insert Flood solo**: `vmstat`/`iostat` + conteo de `stress_events` antes/después.
-4. **Lock Contention solo**: `pg_locks WHERE NOT granted` y `pg_stat_activity WHERE wait_event_type = 'Lock'`.
-
-El procedimiento y comandos están en [`../../miniproyecto/EVIDENCIA_MECANISMOS.md`](../../miniproyecto/EVIDENCIA_MECANISMOS.md).
+Se generaron con `./scripts/capturar_mecanismos.sh` según [`../../miniproyecto/EVIDENCIA_MECANISMOS.md`](../../miniproyecto/EVIDENCIA_MECANISMOS.md).
 
 ## Limpieza sugerida
 

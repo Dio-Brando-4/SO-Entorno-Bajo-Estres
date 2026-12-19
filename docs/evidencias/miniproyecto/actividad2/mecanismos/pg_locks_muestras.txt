@@ -1,0 +1,13 @@
+-- locks: muestreo repetido de sesiones activas y esperas Lock
+t=01  active=7 lock_waits=7 total_clientes=11
+t=02  active=7 lock_waits=7 total_clientes=11
+t=03  active=7 lock_waits=7 total_clientes=11
+t=04  active=7 lock_waits=7 total_clientes=11
+t=05  active=7 lock_waits=7 total_clientes=11
+t=06  active=7 lock_waits=7 total_clientes=11
+t=07  active=7 lock_waits=7 total_clientes=9
+t=08  active=7 lock_waits=7 total_clientes=9
+t=09  active=7 lock_waits=7 total_clientes=9
+t=10  active=7 lock_waits=7 total_clientes=9
+t=11  active=7 lock_waits=7 total_clientes=9
+t=12  active=7 lock_waits=7 total_clientes=9

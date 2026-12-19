@@ -1,0 +1,20 @@
+-- insert: resumen de actividad
+ state  | wait_event_type | count 
+--------+-----------------+-------
+ idle   | Client          |    10
+        | Activity        |     5
+ active |                 |     1
+(3 rows)
+
+-- insert: bloqueos no concedidos
+ pid | relation | mode | granted 
+-----+----------+------+---------
+(0 rows)
+
+-- insert: consultas activas largas
+ pid  | duration | state  | wait_event_type |                                             query                                              
+------+----------+--------+-----------------+------------------------------------------------------------------------------------------------
+ 1745 | 00:00:00 | active |                 | SELECT pid, now() - query_start AS duration, state, wait_event_type, left(query, 100) AS query+
+      |          |        |                 | FROM 
+(1 row)
+

@@ -1,0 +1,13 @@
+-- query: muestreo repetido de sesiones activas y esperas Lock
+t=01  active=0 lock_waits=0 total_clientes=11
+t=02  active=0 lock_waits=0 total_clientes=11
+t=03  active=0 lock_waits=0 total_clientes=11
+t=04  active=0 lock_waits=0 total_clientes=11
+t=05  active=0 lock_waits=0 total_clientes=11
+t=06  active=0 lock_waits=0 total_clientes=11
+t=07  active=0 lock_waits=0 total_clientes=11
+t=08  active=0 lock_waits=0 total_clientes=11
+t=09  active=1 lock_waits=0 total_clientes=11
+t=10  active=1 lock_waits=0 total_clientes=11
+t=11  active=0 lock_waits=0 total_clientes=11
+t=12  active=0 lock_waits=0 total_clientes=11

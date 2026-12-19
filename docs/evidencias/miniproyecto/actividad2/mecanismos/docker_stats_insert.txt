@@ -1,0 +1,140 @@
+CONTAINER ID   NAME              CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+73fe8652c64c   entorno_stress    9.29%     166.2MiB / 14.89GiB   1.09%     15.2MB / 13.7MB   60.8MB / 0B       11
+0fc402c43b01   entorno_web       0.00%     19.18MiB / 14.89GiB   0.13%     2.35kB / 126B     10.2MB / 8.19kB   13
+8e2f3fcd3104   entorno_pgadmin   0.04%     327.8MiB / 14.89GiB   2.15%     2.08kB / 126B     136MB / 8.19kB    7
+9944c0637a49   entorno_jupyter   0.16%     156.9MiB / 14.89GiB   1.03%     1.89kB / 126B     116MB / 8.19kB    3
+62b6e374971b   entorno_app       6.43%     19.55MiB / 14.89GiB   0.13%     2.28kB / 126B     15.6MB / 0B       7
+faada2446c93   entorno_db        12.30%    81.18MiB / 14.89GiB   0.53%     13.3MB / 15.2MB   182MB / 6.34MB    16
+CONTAINER ID   NAME              CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+73fe8652c64c   entorno_stress    2.38%     164.7MiB / 14.89GiB   1.08%     15.2MB / 14.9MB   60.8MB / 0B       11
+0fc402c43b01   entorno_web       0.00%     19.05MiB / 14.89GiB   0.12%     2.35kB / 126B     10.2MB / 8.19kB   13
+8e2f3fcd3104   entorno_pgadmin   0.04%     327.8MiB / 14.89GiB   2.15%     2.08kB / 126B     136MB / 8.19kB    7
+9944c0637a49   entorno_jupyter   30.84%    156.3MiB / 14.89GiB   1.03%     1.89kB / 126B     116MB / 8.19kB    2
+62b6e374971b   entorno_app       0.04%     19.51MiB / 14.89GiB   0.13%     2.28kB / 126B     15.6MB / 0B       7
+faada2446c93   entorno_db        12.41%    84.35MiB / 14.89GiB   0.55%     15.3MB / 15.2MB   182MB / 11.1MB    16
+CONTAINER ID   NAME              CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+73fe8652c64c   entorno_stress    15.30%    79.67MiB / 14.89GiB   0.52%     15.3MB / 17MB     60.8MB / 0B       11
+0fc402c43b01   entorno_web       0.00%     18.72MiB / 14.89GiB   0.12%     2.35kB / 126B     10.2MB / 8.19kB   13
+8e2f3fcd3104   entorno_pgadmin   0.03%     327.8MiB / 14.89GiB   2.15%     2.08kB / 126B     136MB / 8.19kB    7
+9944c0637a49   entorno_jupyter   0.00%     156.8MiB / 14.89GiB   1.03%     1.89kB / 126B     116MB / 8.19kB    2
+62b6e374971b   entorno_app       0.04%     19.46MiB / 14.89GiB   0.13%     2.28kB / 126B     15.6MB / 0B       7
+faada2446c93   entorno_db        6.28%     85.96MiB / 14.89GiB   0.56%     16.6MB / 15.2MB   182MB / 14MB      16
+CONTAINER ID   NAME              CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+73fe8652c64c   entorno_stress    3.16%     52.83MiB / 14.89GiB   0.35%     15.3MB / 18.6MB   60.8MB / 0B       11
+0fc402c43b01   entorno_web       0.00%     18.59MiB / 14.89GiB   0.12%     2.35kB / 126B     10.2MB / 8.19kB   13
+8e2f3fcd3104   entorno_pgadmin   0.04%     328.3MiB / 14.89GiB   2.15%     2.08kB / 126B     136MB / 8.19kB    7
+9944c0637a49   entorno_jupyter   0.00%     156.3MiB / 14.89GiB   1.03%     1.89kB / 126B     116MB / 8.19kB    2
+62b6e374971b   entorno_app       0.04%     18.87MiB / 14.89GiB   0.12%     2.28kB / 126B     15.6MB / 0B       7
+faada2446c93   entorno_db        4.77%     87.79MiB / 14.89GiB   0.58%     18.6MB / 15.3MB   182MB / 18.6MB    16
+CONTAINER ID   NAME              CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+73fe8652c64c   entorno_stress    9.39%     56.8MiB / 14.89GiB    0.37%     15.3MB / 20.3MB   60.8MB / 0B       11
+0fc402c43b01   entorno_web       0.00%     18.59MiB / 14.89GiB   0.12%     2.35kB / 126B     10.2MB / 8.19kB   13
+8e2f3fcd3104   entorno_pgadmin   0.04%     328.1MiB / 14.89GiB   2.15%     2.08kB / 126B     136MB / 8.19kB    7
+9944c0637a49   entorno_jupyter   0.00%     155.6MiB / 14.89GiB   1.02%     1.89kB / 126B     116MB / 8.19kB    2
+62b6e374971b   entorno_app       0.03%     19.12MiB / 14.89GiB   0.13%     2.28kB / 126B     15.6MB / 0B       7
+faada2446c93   entorno_db        4.84%     90.93MiB / 14.89GiB   0.60%     19.9MB / 15.3MB   182MB / 21.4MB    16
+CONTAINER ID   NAME              CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+73fe8652c64c   entorno_stress    14.99%    59.82MiB / 14.89GiB   0.39%     15.3MB / 21.9MB   60.8MB / 0B       11
+0fc402c43b01   entorno_web       0.00%     19.2MiB / 14.89GiB    0.13%     2.35kB / 126B     10.2MB / 8.19kB   13
+8e2f3fcd3104   entorno_pgadmin   0.03%     327.8MiB / 14.89GiB   2.15%     2.08kB / 126B     136MB / 8.19kB    7
+9944c0637a49   entorno_jupyter   29.74%    156.7MiB / 14.89GiB   1.03%     1.89kB / 126B     116MB / 8.19kB    2
+62b6e374971b   entorno_app       6.60%     19.78MiB / 14.89GiB   0.13%     2.28kB / 126B     15.6MB / 0B       7
+faada2446c93   entorno_db        32.37%    93.36MiB / 14.89GiB   0.61%     21.5MB / 15.3MB   182MB / 25.2MB    16
+CONTAINER ID   NAME              CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+73fe8652c64c   entorno_stress    2.37%     62.89MiB / 14.89GiB   0.41%     15.3MB / 23.5MB   60.8MB / 0B       11
+0fc402c43b01   entorno_web       0.00%     18.84MiB / 14.89GiB   0.12%     2.35kB / 126B     10.2MB / 8.19kB   13
+8e2f3fcd3104   entorno_pgadmin   0.04%     327.8MiB / 14.89GiB   2.15%     2.08kB / 126B     136MB / 8.19kB    7
+9944c0637a49   entorno_jupyter   22.47%    156.8MiB / 14.89GiB   1.03%     1.89kB / 126B     116MB / 8.19kB    2
+62b6e374971b   entorno_app       0.04%     19.39MiB / 14.89GiB   0.13%     2.28kB / 126B     15.6MB / 0B       7
+faada2446c93   entorno_db        8.51%     76.95MiB / 14.89GiB   0.50%     23.1MB / 15.3MB   182MB / 29MB      7
+CONTAINER ID   NAME              CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+73fe8652c64c   entorno_stress    2.43%     66.13MiB / 14.89GiB   0.43%     15.3MB / 25.2MB   60.8MB / 0B       11
+0fc402c43b01   entorno_web       0.00%     18.59MiB / 14.89GiB   0.12%     2.35kB / 126B     10.2MB / 8.19kB   13
+8e2f3fcd3104   entorno_pgadmin   0.09%     328.3MiB / 14.89GiB   2.15%     2.08kB / 126B     136MB / 8.19kB    7
+9944c0637a49   entorno_jupyter   0.00%     156.7MiB / 14.89GiB   1.03%     1.89kB / 126B     116MB / 8.19kB    2
+62b6e374971b   entorno_app       0.03%     19.21MiB / 14.89GiB   0.13%     2.28kB / 126B     15.6MB / 0B       7
+faada2446c93   entorno_db        9.61%     81.13MiB / 14.89GiB   0.53%     24.8MB / 15.3MB   182MB / 48.8MB    8
+CONTAINER ID   NAME              CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+73fe8652c64c   entorno_stress    2.50%     69.96MiB / 14.89GiB   0.46%     15.3MB / 26.9MB   60.8MB / 0B       11
+0fc402c43b01   entorno_web       0.00%     19.39MiB / 14.89GiB   0.13%     2.35kB / 126B     10.2MB / 8.19kB   13
+8e2f3fcd3104   entorno_pgadmin   0.04%     328.1MiB / 14.89GiB   2.15%     2.08kB / 126B     136MB / 8.19kB    7
+9944c0637a49   entorno_jupyter   0.00%     156.3MiB / 14.89GiB   1.03%     1.89kB / 126B     116MB / 8.19kB    2
+62b6e374971b   entorno_app       0.04%     20.01MiB / 14.89GiB   0.13%     2.28kB / 126B     15.6MB / 0B       7
+faada2446c93   entorno_db        4.79%     82.42MiB / 14.89GiB   0.54%     26.4MB / 15.3MB   182MB / 53.2MB    7
+CONTAINER ID   NAME              CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+73fe8652c64c   entorno_stress    2.71%     74.82MiB / 14.89GiB   0.49%     15.3MB / 28.5MB   60.8MB / 0B       11
+0fc402c43b01   entorno_web       0.00%     18.88MiB / 14.89GiB   0.12%     2.35kB / 126B     10.2MB / 8.19kB   13
+8e2f3fcd3104   entorno_pgadmin   0.04%     327.8MiB / 14.89GiB   2.15%     2.08kB / 126B     136MB / 8.19kB    7
+9944c0637a49   entorno_jupyter   3.66%     163.2MiB / 14.89GiB   1.07%     1.89kB / 126B     116MB / 8.19kB    8
+62b6e374971b   entorno_app       0.04%     19.3MiB / 14.89GiB    0.13%     2.28kB / 126B     15.6MB / 0B       7
+faada2446c93   entorno_db        5.20%     85.02MiB / 14.89GiB   0.56%     28.1MB / 15.3MB   182MB / 57MB      7
+CONTAINER ID   NAME              CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+73fe8652c64c   entorno_stress    8.08%     79.25MiB / 14.89GiB   0.52%     15.4MB / 29.7MB   60.8MB / 0B       11
+0fc402c43b01   entorno_web       0.00%     19.2MiB / 14.89GiB    0.13%     2.35kB / 126B     10.2MB / 8.19kB   13
+8e2f3fcd3104   entorno_pgadmin   0.04%     327.8MiB / 14.89GiB   2.15%     2.08kB / 126B     136MB / 8.19kB    7
+9944c0637a49   entorno_jupyter   30.73%    156.7MiB / 14.89GiB   1.03%     1.89kB / 126B     116MB / 8.19kB    2
+62b6e374971b   entorno_app       6.41%     19.79MiB / 14.89GiB   0.13%     2.35kB / 126B     15.6MB / 0B       7
+faada2446c93   entorno_db        5.27%     88.11MiB / 14.89GiB   0.58%     30.1MB / 15.3MB   182MB / 61.7MB    7
+CONTAINER ID   NAME              CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+73fe8652c64c   entorno_stress    2.98%     83.66MiB / 14.89GiB   0.55%     15.4MB / 31.4MB   60.8MB / 0B       11
+0fc402c43b01   entorno_web       0.00%     19.18MiB / 14.89GiB   0.13%     2.35kB / 126B     10.2MB / 8.19kB   13
+8e2f3fcd3104   entorno_pgadmin   0.04%     328.1MiB / 14.89GiB   2.15%     2.08kB / 126B     136MB / 8.19kB    7
+9944c0637a49   entorno_jupyter   0.00%     156.5MiB / 14.89GiB   1.03%     1.89kB / 126B     116MB / 8.19kB    2
+62b6e374971b   entorno_app       0.04%     19.82MiB / 14.89GiB   0.13%     2.35kB / 126B     15.6MB / 0B       7
+faada2446c93   entorno_db        12.42%    90.79MiB / 14.89GiB   0.60%     31.8MB / 15.4MB   182MB / 65.5MB    7
+CONTAINER ID   NAME              CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+73fe8652c64c   entorno_stress    9.25%     79.41MiB / 14.89GiB   0.52%     15.4MB / 33.5MB   60.8MB / 0B       11
+0fc402c43b01   entorno_web       0.00%     19.09MiB / 14.89GiB   0.13%     2.35kB / 126B     10.2MB / 8.19kB   13
+8e2f3fcd3104   entorno_pgadmin   0.04%     328.1MiB / 14.89GiB   2.15%     2.08kB / 126B     136MB / 8.19kB    7
+9944c0637a49   entorno_jupyter   0.00%     156.5MiB / 14.89GiB   1.03%     1.89kB / 126B     116MB / 8.19kB    2
+62b6e374971b   entorno_app       0.04%     19.6MiB / 14.89GiB    0.13%     2.35kB / 126B     15.6MB / 0B       7
+faada2446c93   entorno_db        4.80%     92.78MiB / 14.89GiB   0.61%     33.4MB / 15.4MB   182MB / 69.3MB    7
+CONTAINER ID   NAME              CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+73fe8652c64c   entorno_stress    2.54%     83.34MiB / 14.89GiB   0.55%     15.4MB / 35.1MB   60.8MB / 0B       11
+0fc402c43b01   entorno_web       0.00%     19.1MiB / 14.89GiB    0.13%     2.35kB / 126B     10.2MB / 8.19kB   13
+8e2f3fcd3104   entorno_pgadmin   0.06%     327.8MiB / 14.89GiB   2.15%     2.08kB / 126B     136MB / 8.19kB    7
+9944c0637a49   entorno_jupyter   0.01%     156.2MiB / 14.89GiB   1.02%     1.89kB / 126B     116MB / 8.19kB    2
+62b6e374971b   entorno_app       0.00%     19.87MiB / 14.89GiB   0.13%     2.35kB / 126B     15.6MB / 0B       7
+faada2446c93   entorno_db        6.77%     94.46MiB / 14.89GiB   0.62%     34.7MB / 15.4MB   182MB / 72MB      7
+CONTAINER ID   NAME              CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+73fe8652c64c   entorno_stress    2.57%     82.4MiB / 14.89GiB    0.54%     15.4MB / 36.7MB   60.8MB / 0B       11
+0fc402c43b01   entorno_web       0.00%     19.08MiB / 14.89GiB   0.13%     2.35kB / 126B     10.2MB / 8.19kB   13
+8e2f3fcd3104   entorno_pgadmin   0.04%     327.8MiB / 14.89GiB   2.15%     2.08kB / 126B     136MB / 8.19kB    7
+9944c0637a49   entorno_jupyter   29.14%    157.2MiB / 14.89GiB   1.03%     1.89kB / 126B     116MB / 8.19kB    2
+62b6e374971b   entorno_app       0.00%     19.85MiB / 14.89GiB   0.13%     2.35kB / 126B     15.6MB / 0B       7
+faada2446c93   entorno_db        4.93%     96.37MiB / 14.89GiB   0.63%     36.3MB / 15.4MB   182MB / 149MB     7
+CONTAINER ID   NAME              CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+73fe8652c64c   entorno_stress    9.13%     82.56MiB / 14.89GiB   0.54%     15.4MB / 38.3MB   60.8MB / 0B       11
+0fc402c43b01   entorno_web       0.00%     19.06MiB / 14.89GiB   0.13%     2.35kB / 126B     10.2MB / 8.19kB   13
+8e2f3fcd3104   entorno_pgadmin   0.04%     327.8MiB / 14.89GiB   2.15%     2.08kB / 126B     136MB / 8.19kB    7
+9944c0637a49   entorno_jupyter   24.50%    156.5MiB / 14.89GiB   1.03%     1.89kB / 126B     116MB / 8.19kB    2
+62b6e374971b   entorno_app       0.01%     19.91MiB / 14.89GiB   0.13%     2.35kB / 126B     15.6MB / 0B       7
+faada2446c93   entorno_db        12.63%    98.24MiB / 14.89GiB   0.64%     37.9MB / 15.4MB   182MB / 153MB     7
+CONTAINER ID   NAME              CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+73fe8652c64c   entorno_stress    3.73%     80.57MiB / 14.89GiB   0.53%     15.4MB / 39.6MB   60.8MB / 0B       11
+0fc402c43b01   entorno_web       0.00%     18.75MiB / 14.89GiB   0.12%     2.35kB / 126B     10.2MB / 8.19kB   13
+8e2f3fcd3104   entorno_pgadmin   0.05%     327.8MiB / 14.89GiB   2.15%     2.08kB / 126B     136MB / 8.19kB    7
+9944c0637a49   entorno_jupyter   0.00%     156.3MiB / 14.89GiB   1.03%     1.89kB / 126B     116MB / 8.19kB    2
+62b6e374971b   entorno_app       0.00%     19.85MiB / 14.89GiB   0.13%     2.35kB / 126B     15.6MB / 0B       7
+faada2446c93   entorno_db        12.57%    101.6MiB / 14.89GiB   0.67%     40MB / 15.4MB     182MB / 158MB     7
+CONTAINER ID   NAME              CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+73fe8652c64c   entorno_stress    2.71%     81.09MiB / 14.89GiB   0.53%     15.4MB / 41.6MB   60.8MB / 0B       11
+0fc402c43b01   entorno_web       0.00%     18.67MiB / 14.89GiB   0.12%     2.35kB / 126B     10.2MB / 8.19kB   13
+8e2f3fcd3104   entorno_pgadmin   0.04%     327.8MiB / 14.89GiB   2.15%     2.08kB / 126B     136MB / 8.19kB    7
+9944c0637a49   entorno_jupyter   0.00%     156MiB / 14.89GiB     1.02%     1.89kB / 126B     116MB / 8.19kB    2
+62b6e374971b   entorno_app       0.00%     19.84MiB / 14.89GiB   0.13%     2.35kB / 126B     15.6MB / 0B       7
+faada2446c93   entorno_db        5.27%     103.4MiB / 14.89GiB   0.68%     41.6MB / 15.4MB   182MB / 162MB     7
+CONTAINER ID   NAME              CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+73fe8652c64c   entorno_stress    2.23%     80.35MiB / 14.89GiB   0.53%     15.5MB / 43.3MB   60.8MB / 0B       11
+0fc402c43b01   entorno_web       0.00%     18.59MiB / 14.89GiB   0.12%     2.35kB / 126B     10.2MB / 8.19kB   13
+8e2f3fcd3104   entorno_pgadmin   0.04%     328.1MiB / 14.89GiB   2.15%     2.08kB / 126B     136MB / 8.19kB    7
+9944c0637a49   entorno_jupyter   2.02%     162.9MiB / 14.89GiB   1.07%     1.89kB / 126B     116MB / 8.19kB    8
+62b6e374971b   entorno_app       0.00%     19.48MiB / 14.89GiB   0.13%     2.35kB / 126B     15.6MB / 0B       7
+faada2446c93   entorno_db        4.56%     104.8MiB / 14.89GiB   0.69%     43.3MB / 15.4MB   182MB / 165MB     7
+CONTAINER ID   NAME              CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+73fe8652c64c   entorno_stress    2.29%     81MiB / 14.89GiB      0.53%     15.5MB / 44.9MB   60.8MB / 0B       11
+0fc402c43b01   entorno_web       0.00%     18.59MiB / 14.89GiB   0.12%     2.35kB / 126B     10.2MB / 8.19kB   13
+8e2f3fcd3104   entorno_pgadmin   0.03%     327.8MiB / 14.89GiB   2.15%     2.08kB / 126B     136MB / 8.19kB    7
+9944c0637a49   entorno_jupyter   29.12%    156.4MiB / 14.89GiB   1.03%     1.89kB / 126B     116MB / 8.19kB    2
+62b6e374971b   entorno_app       0.00%     18.87MiB / 14.89GiB   0.12%     2.35kB / 126B     15.6MB / 0B       7
+faada2446c93   entorno_db        4.61%     107.7MiB / 14.89GiB   0.71%     44.5MB / 15.5MB   182MB / 168MB     7
