@@ -252,4 +252,4 @@ Cada escenario se ejecutó una sola vez, sin repeticiones. La línea base y la r
 | 23 | mecanismos/captura\_insert\_flood.png | Insert Flood solo: escritura y docker stats |
 | 24 | mecanismos/captura\_lock\_contention.png | Lock Contention solo: sesiones en espera y panel |
 
-Las capturas de la Sección G están en `docs/evidencias/miniproyecto/actividad2/mecanismos/`, junto con `vmstat`, `iostat`, `docker stats`, `status` y salidas de PostgreSQL de cada corrida.
+Las capturas de la Sección G están en `docs/evidencias/miniproyecto/actividad2/mecanismos/`, junto con `vmstat`, `iostat`, `docker stats`, `status` y salidas de PostgreSQL de cada corrida. El PDF entregado incluye un Anexo B con las figuras incrustadas.

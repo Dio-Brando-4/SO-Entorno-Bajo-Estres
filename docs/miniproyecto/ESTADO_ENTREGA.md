@@ -15,7 +15,7 @@
 - [x] Copiar la carpeta generada `docs/evidencias/miniproyecto/actividad2/mecanismos/` al repo principal (incluye capturas `captura_*.png` y salidas de los 4 mecanismos).
 - [x] Agregar la sección de evidencia individual al informe y reexportar el PDF.
 - [x] Corregir el script de captura para tomar PostgreSQL y `status` con el mecanismo activo.
-- [x] Incorporar al informe las capturas y resultados de `mecanismos/` y revisar el PDF/DOCX final.
+- [x] Incorporar al informe las capturas y resultados de `mecanismos/` y revisar el PDF/DOCX final. El PDF incluye el Anexo B con las figuras incrustadas.
 - [ ] Revisar los videos antes de la entrega final.
 
 En el equipo con menos RAM no ejecutar el notebook de entrenamiento ni las cuatro corridas seguidas. Alcanza con levantar `web`, `app`, `stress` y `db` para revisar el panel y la documentación.
