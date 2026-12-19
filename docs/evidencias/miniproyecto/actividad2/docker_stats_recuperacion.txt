@@ -1,0 +1,7 @@
+CONTAINER ID   NAME              CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+73fe8652c64c   entorno_stress    0.70%     47.57MiB / 14.89GiB   0.31%     62MB / 52.2MB     22.7MB / 0B       11
+0fc402c43b01   entorno_web       0.00%     10.97MiB / 14.89GiB   0.07%     3.44kB / 350B     10.5MB / 8.19kB   13
+8e2f3fcd3104   entorno_pgadmin   0.03%     160.7MiB / 14.89GiB   1.05%     1.36MB / 2.24MB   175MB / 3.17MB    12
+9944c0637a49   entorno_jupyter   0.25%     4.744GiB / 14.89GiB   31.87%    10.7MB / 7.52MB   680MB / 10.9MB    36
+62b6e374971b   entorno_app       0.00%     53.18MiB / 14.89GiB   0.35%     2.93kB / 126B     63.2MB / 0B       7
+faada2446c93   entorno_db        0.21%     29.46MiB / 14.89GiB   0.19%     44.2MB / 51.2MB   55.1MB / 25.1MB   9

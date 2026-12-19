@@ -1,0 +1,175 @@
+        state        | wait_event_type | count 
+---------------------+-----------------+-------
+ active              | Lock            |     9
+ idle                | Client          |     9
+                     | Activity        |     5
+ active              |                 |     4
+ idle in transaction | Client          |     1
+(5 rows)
+
+ locks_sin_conceder 
+--------------------
+                  9
+(1 row)
+
+        state        | wait_event_type | count 
+---------------------+-----------------+-------
+ idle                | Client          |    11
+ active              | Lock            |     9
+                     | Activity        |     5
+ active              |                 |     2
+ idle in transaction | Client          |     1
+(5 rows)
+
+ locks_sin_conceder 
+--------------------
+                  9
+(1 row)
+
+        state        | wait_event_type | count 
+---------------------+-----------------+-------
+ idle                | Client          |    12
+ active              | Lock            |     9
+                     | Activity        |     5
+ active              |                 |     1
+ idle in transaction | Client          |     1
+(5 rows)
+
+ locks_sin_conceder 
+--------------------
+                  9
+(1 row)
+
+        state        | wait_event_type | count 
+---------------------+-----------------+-------
+ idle                | Client          |    12
+ active              | Lock            |     9
+                     | Activity        |     5
+ active              |                 |     1
+ idle in transaction | Client          |     1
+(5 rows)
+
+ locks_sin_conceder 
+--------------------
+                  9
+(1 row)
+
+        state        | wait_event_type | count 
+---------------------+-----------------+-------
+ active              | Lock            |     9
+ active              |                 |     7
+                     | Activity        |     5
+ idle                | Client          |     5
+ active              | IO              |     1
+ idle in transaction | Client          |     1
+(6 rows)
+
+ locks_sin_conceder 
+--------------------
+                  9
+(1 row)
+
+        state        | wait_event_type | count 
+---------------------+-----------------+-------
+ idle                | Client          |    12
+ active              | Lock            |     9
+                     | Activity        |     5
+ active              |                 |     1
+ idle in transaction | Client          |     1
+(5 rows)
+
+ locks_sin_conceder 
+--------------------
+                  9
+(1 row)
+
+        state        | wait_event_type | count 
+---------------------+-----------------+-------
+ active              |                 |    11
+ active              | Lock            |     9
+                     | Activity        |     4
+ idle                | Client          |     2
+                     | Timeout         |     1
+ idle in transaction | Client          |     1
+(6 rows)
+
+ locks_sin_conceder 
+--------------------
+                  9
+(1 row)
+
+        state        | wait_event_type | count 
+---------------------+-----------------+-------
+ idle                | Client          |    12
+ active              | Lock            |     9
+                     | Activity        |     4
+ active              |                 |     1
+                     | Timeout         |     1
+ idle in transaction | Client          |     1
+(6 rows)
+
+ locks_sin_conceder 
+--------------------
+                  9
+(1 row)
+
+        state        | wait_event_type | count 
+---------------------+-----------------+-------
+ active              | Lock            |     9
+ idle                | Client          |     8
+ active              |                 |     5
+                     | Activity        |     4
+                     | Timeout         |     1
+ idle in transaction | Client          |     1
+(6 rows)
+
+ locks_sin_conceder 
+--------------------
+                  9
+(1 row)
+
+        state        | wait_event_type | count 
+---------------------+-----------------+-------
+ idle                | Client          |    12
+ active              | Lock            |     9
+                     | Activity        |     4
+ active              |                 |     1
+                     | Timeout         |     1
+ idle in transaction | Client          |     1
+(6 rows)
+
+ locks_sin_conceder 
+--------------------
+                  9
+(1 row)
+
+        state        | wait_event_type | count 
+---------------------+-----------------+-------
+ idle                | Client          |    12
+ active              | Lock            |     9
+                     | Activity        |     4
+ active              |                 |     1
+                     | Timeout         |     1
+ idle in transaction | Client          |     1
+(6 rows)
+
+ locks_sin_conceder 
+--------------------
+                  9
+(1 row)
+
+        state        | wait_event_type | count 
+---------------------+-----------------+-------
+ idle                | Client          |    12
+ active              | Lock            |     9
+                     | Activity        |     4
+ active              |                 |     1
+                     | Timeout         |     1
+ idle in transaction | Client          |     1
+(6 rows)
+
+ locks_sin_conceder 
+--------------------
+                  9
+(1 row)
+
