@@ -8,6 +8,9 @@ WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 ENV NEXT_TELEMETRY_DISABLED=1
+# Next.js no exige contenido en public/, pero la etapa runner lo copia.
+# Crearlo aquí evita fallos al clonar un repo donde el directorio esté vacío.
+RUN mkdir -p public
 RUN npm run build
 
 FROM node:20-alpine AS runner
