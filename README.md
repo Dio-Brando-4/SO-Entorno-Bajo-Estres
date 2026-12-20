@@ -26,6 +26,10 @@ Se construye un **entorno reproducible con Docker Compose** donde se despliega u
 | Johan Benitez Quiñonez | 202569163 |
 | Diego Garzón Marín | 202569159 |
 
+## Video sustentacion
+
+https://youtu.be/hTAEfcQqNv4
+
 ## Arquitectura
 
 ```mermaid
