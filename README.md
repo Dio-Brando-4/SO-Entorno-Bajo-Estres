@@ -26,9 +26,11 @@ Se construye un **entorno reproducible con Docker Compose** donde se despliega u
 | Johan Benitez Quiñonez | 202569163 |
 | Diego Garzón Marín | 202569159 |
 
-## Video sustentacion
+## Video de sustentación
 
-https://youtu.be/hTAEfcQqNv4
+[![Sustentación: Servidor de Aplicaciones Bajo Estrés](https://img.youtube.com/vi/hTAEfcQqNv4/maxresdefault.jpg)](https://youtu.be/hTAEfcQqNv4)
+
+▶️ **[Ver el video en YouTube](https://youtu.be/hTAEfcQqNv4)** · Sustentación del miniproyecto — Johan Benitez y Diego Garzón
 
 ## Arquitectura
 
